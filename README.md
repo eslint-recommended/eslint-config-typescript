@@ -50,9 +50,9 @@ pnpm add -D @eslint-recommended/eslint-config-typescript
 Import the shareable config from your [Flat Config](https://eslint.org/docs/latest/use/configure/configuration-files) file, such as `eslint.config.mjs`.
 
 ```js
-import config from '@eslint-recommended/eslint-config-typescript'
+import { recommended } from '@eslint-recommended/eslint-config-typescript'
 
-export default config
+export default recommended
 ```
 
 TypeScript files use the project service for type-aware linting and should be included in your `tsconfig.json`. JavaScript files use neostandard and JSDoc rules without requiring a TypeScript project.

@@ -10,7 +10,7 @@ import unicorn from 'eslint-plugin-unicorn'
 import { neostandard } from 'neostandard'
 import tseslint from 'typescript-eslint'
 
-export default defineConfig([
+export const recommended = defineConfig([
   ...neostandard({ ts: true }),
   {
     files: ['**/*.{js,mjs,cjs,jsx,ts,mts,cts,tsx}'],
