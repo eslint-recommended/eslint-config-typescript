@@ -10,16 +10,22 @@ import unicorn from 'eslint-plugin-unicorn'
 import { neostandard } from 'neostandard'
 import tseslint from 'typescript-eslint'
 
+const jsFiles = ['**/*.{js,mjs,cjs,jsx}']
+const tsFiles = ['**/*.{ts,mts,cts,tsx}']
+
 export const recommended = defineConfig([
-  ...neostandard({ ts: true }),
   {
-    files: ['**/*.{js,mjs,cjs,jsx,ts,mts,cts,tsx}'],
+    name: '@eslint-recommended/eslint-config-typescript/base',
+    files: [...jsFiles, ...tsFiles],
     extends: [
+      ...neostandard({ ts: true }),
       comments.recommended,
-      unicorn.configs.recommended,
       sonarjs.configs.recommended,
+      unicorn.configs.recommended,
       regexp.configs['flat/recommended']
     ],
+    // Override neostandard's ES2022 setting to allow the latest syntax ESLint supports.
+    languageOptions: { ecmaVersion: 'latest' },
     rules: {
       'unicorn/no-asterisk-prefix-in-documentation-comments': 'off',
       // Conflicts with eslint-plugin-regexp.
@@ -27,12 +33,17 @@ export const recommended = defineConfig([
     }
   },
   {
-    files: ['**/*.{js,mjs,cjs,jsx}'],
+    name: '@eslint-recommended/eslint-config-typescript/jsdoc',
+    files: jsFiles,
     extends: [jsdoc.configs['flat/recommended']]
   },
   {
-    files: ['**/*.{ts,mts,cts,tsx}'],
-    extends: [tseslint.configs.recommendedTypeCheckedOnly],
+    name: '@eslint-recommended/eslint-config-typescript/tsdoc',
+    files: tsFiles,
+    extends: [
+      jsdoc.configs['flat/recommended-tsdoc'],
+      tseslint.configs.recommendedTypeCheckedOnly
+    ],
     languageOptions: { parserOptions: { projectService: true } },
     plugins: { tsdoc },
     rules: {
@@ -46,6 +57,7 @@ export const recommended = defineConfig([
     }
   },
   {
+    name: '@eslint-recommended/eslint-config-typescript/commonjs',
     files: ['**/*.{cjs,cts}'],
     languageOptions: { sourceType: 'commonjs' },
     rules: { 'unicorn/prefer-module': 'off' }
