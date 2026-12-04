@@ -1,3 +1,9 @@
 {
-  "extends": "@tsconfig/node20/tsconfig.json"
+  "extends": [
+    "@tsconfig/bases/strictest",
+    "@tsconfig/bases/node20"
+  ],
+  "compilerOptions": {
+    "module": "node16"
+  }
 }
