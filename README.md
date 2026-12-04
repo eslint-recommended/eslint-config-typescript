@@ -4,7 +4,7 @@
 
 # @eslint-recommended/eslint-config-typescript
 
-Recommended ESLint Shareable Config for TypeScript
+Recommended ESLint Flat Config for TypeScript
 
 ## ✨ Concept
 
@@ -64,7 +64,7 @@ module.exports = recommended()
 
 ## 📖 Usage
 
-The preset covers JavaScript (`.js`, `.mjs`, `.cjs`, `.jsx`) and TypeScript (`.ts`, `.mts`, `.cts`, `.tsx`). TypeScript files use the project service for type-aware linting and should be included in a `tsconfig.json`. JavaScript files can be linted without a TypeScript project.
+The preset covers JavaScript (`.js`, `.mjs`, `.cjs`, `.jsx`) and TypeScript (`.ts`, `.mts`, `.cts`, `.tsx`).
 
 Run ESLint from your project root.
 
@@ -95,11 +95,29 @@ export default [
 
 ## 📂 Examples
 
-See the [example files](example/). Run the repository's lint script to check them.
+- [JavaScript](example/js/)
+- [JSX](example/jsx/)
+- [JavaScript in HTML](example/html/)
+- [JavaScript code blocks in Markdown](example/markdown/js/)
+- [Vue with JavaScript](example/vue/js/)
+- [TypeScript](example/ts/)
+- [TSX](example/tsx/)
+- [TypeScript code blocks in Markdown](example/markdown/ts/)
+- [Vue with TypeScript](example/vue/ts/)
+
+Install the repository's development dependencies and run an example from the repository root.
 
 ```sh
 npm ci
-npm run lint
+npx eslint example/js
+npx eslint example/jsx
+npx eslint example/html
+npx eslint example/markdown/js
+npx eslint example/vue/js
+npx eslint example/ts
+npx eslint example/tsx
+npx eslint example/markdown/ts
+npx eslint example/vue/ts
 ```
 
 ## 🧩 Included configs and plugins
@@ -108,7 +126,6 @@ npm run lint
 - [@eslint-community/eslint-plugin-eslint-comments](https://github.com/eslint-community/eslint-plugin-eslint-comments) — ESLint directive comment checks.
 - [eslint-plugin-jsdoc](https://github.com/gajus/eslint-plugin-jsdoc) — JSDoc checks for JavaScript and TSDoc-compatible checks for TypeScript.
 - [eslint-plugin-tsdoc](https://tsdoc.org/pages/packages/eslint-plugin-tsdoc/) — TSDoc syntax checks.
-- [typescript-eslint](https://typescript-eslint.io/) — Type-aware rules for TypeScript.
 - [eslint-plugin-regexp](https://github.com/ota-meshi/eslint-plugin-regexp) — Regular expression checks.
 - [eslint-plugin-sonarjs](https://github.com/SonarSource/SonarJS) — Checks for potential bugs and code complexity.
 - [eslint-plugin-unicorn](https://github.com/sindresorhus/eslint-plugin-unicorn) — Additional best-practice rules.

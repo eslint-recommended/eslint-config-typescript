@@ -8,7 +8,6 @@ import sonarjs from 'eslint-plugin-sonarjs'
 import tsdoc from 'eslint-plugin-tsdoc'
 import unicorn from 'eslint-plugin-unicorn'
 import { neostandard } from 'neostandard'
-import tseslint from 'typescript-eslint'
 
 /**
  * @param {object} [options] - Options for file matching and JSX support.
@@ -26,7 +25,7 @@ export function recommended ({ filesJs = [], filesTs = [], jsx = true } = {}) {
       name: '@eslint-recommended/eslint-config-typescript/base',
       files: [...jsFiles, ...tsFiles],
       extends: [
-        ...neostandard({ ts: true, files: filesJs, filesTs, noJsx: !jsx }),
+        ...neostandard({ ts: true, files: filesJs, filesTs: tsFiles, noJsx: !jsx }),
         comments.recommended,
         sonarjs.configs.recommended,
         unicorn.configs.recommended,
@@ -34,11 +33,8 @@ export function recommended ({ filesJs = [], filesTs = [], jsx = true } = {}) {
       ],
       // Override neostandard's ES2022 setting to allow the latest syntax ESLint supports.
       languageOptions: { ecmaVersion: 'latest' },
-      rules: {
-        'unicorn/no-asterisk-prefix-in-documentation-comments': 'off',
-        // Conflicts with eslint-plugin-regexp.
-        'unicorn/better-regex': 'off'
-      }
+      // JSDoc alignment adds the same prefixes that Unicorn removes.
+      rules: { 'unicorn/no-asterisk-prefix-in-documentation-comments': 'off' }
     },
     {
       name: '@eslint-recommended/eslint-config-typescript/jsdoc',
@@ -48,21 +44,9 @@ export function recommended ({ filesJs = [], filesTs = [], jsx = true } = {}) {
     {
       name: '@eslint-recommended/eslint-config-typescript/tsdoc',
       files: tsFiles,
-      extends: [
-        jsdoc.configs['flat/recommended-tsdoc'],
-        tseslint.configs.recommendedTypeCheckedOnly
-      ],
-      languageOptions: { parserOptions: { projectService: true } },
+      extends: [jsdoc.configs['flat/recommended-tsdoc']],
       plugins: { tsdoc },
-      rules: {
-        '@typescript-eslint/explicit-function-return-type': ['error', {
-          allowExpressions: true,
-          allowHigherOrderFunctions: true,
-          allowTypedFunctionExpressions: true,
-          allowDirectConstAssertionInArrowFunctions: true
-        }],
-        'tsdoc/syntax': 'warn'
-      }
+      rules: { 'tsdoc/syntax': 'warn' }
     },
     {
       name: '@eslint-recommended/eslint-config-typescript/commonjs',
