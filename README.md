@@ -6,48 +6,45 @@
 
 Recommended ESLint Shareable Config for TypeScript
 
-## Overview
+## ✨ Concept
 
-`@eslint-recommended/eslint-config-typescript` is using following configurations and plugins.
+- Uses [neostandard](https://github.com/neostandard/neostandard) for consistent JavaScript and TypeScript style.
+- Adds recommended plugin rules for code quality, regular expressions, and documentation comments.
+- Uses the latest JavaScript syntax supported by ESLint.
 
-- [neostandard](https://www.npmjs.com/package/neostandard)
-- [typescript-eslint](https://typescript-eslint.io/)
-- [eslint-plugin-unicorn](https://www.npmjs.com/package/eslint-plugin-unicorn)
-- [eslint-plugin-sonarjs](https://www.npmjs.com/package/eslint-plugin-sonarjs)
-- [@eslint-community/eslint-plugin-eslint-comments](https://www.npmjs.com/package/@eslint-community/eslint-plugin-eslint-comments)
-- [eslint-plugin-jsdoc](https://www.npmjs.com/package/eslint-plugin-jsdoc)
-- [eslint-plugin-tsdoc](https://www.npmjs.com/package/eslint-plugin-tsdoc)
-- [eslint-plugin-regexp](https://www.npmjs.com/package/eslint-plugin-regexp)
+## ✅ Requirements
 
-## Requirements
+- Node.js `^22.22.2 || >=24.15.0`
+- ESLint `^10.4.0`
+- TypeScript `>=4.8.4 <6.1.0`
 
-- Node.js 22.22.2 or later in the 22.x line, or Node.js 24.15.0 or later
-- ESLint 10.4 or later in the 10.x line
-- TypeScript 4.8.4 through 6.0.x
+## ⬇️ Installation
 
-## Installation
-
-npm:
+**npm**
 
 ```sh
 npm i -D @eslint-recommended/eslint-config-typescript
 ```
 
-Yarn:
+**Yarn**
 
 ```sh
 yarn add -D @eslint-recommended/eslint-config-typescript
 ```
 
-pnpm:
+**pnpm**
 
 ```sh
 pnpm add -D @eslint-recommended/eslint-config-typescript
 ```
 
-## Usage
+## ⚙️ Configuration files
 
-Import the shareable config from your [Flat Config](https://eslint.org/docs/latest/use/configure/configuration-files) file, such as `eslint.config.mjs`.
+Choose a format for your [ESLint Flat Config](https://eslint.org/docs/latest/use/configure/configuration-files).
+
+### ES modules
+
+Use `eslint.config.mjs` or `eslint.config.js` in a package with `"type": "module"`.
 
 ```js
 import { recommended } from '@eslint-recommended/eslint-config-typescript'
@@ -55,11 +52,64 @@ import { recommended } from '@eslint-recommended/eslint-config-typescript'
 export default recommended
 ```
 
-TypeScript files use the project service for type-aware linting and should be included in your `tsconfig.json`. JavaScript files use neostandard and JSDoc rules without requiring a TypeScript project.
+### CommonJS
+
+Use `eslint.config.cjs`.
+
+```js
+const { recommended } = require('@eslint-recommended/eslint-config-typescript')
+
+module.exports = recommended
+```
+
+## 📖 Usage
+
+The preset covers JavaScript (`.js`, `.mjs`, `.cjs`, `.jsx`) and TypeScript (`.ts`, `.mts`, `.cts`, `.tsx`). TypeScript files use the project service for type-aware linting and should be included in a `tsconfig.json`. JavaScript files can be linted without a TypeScript project.
+
+Run ESLint from your project root.
+
+```sh
+npx eslint .
+```
+
+## ⚙️ Customization
+
+Spread `recommended` into your config array and append project-specific rules. Use `globalIgnores()` for generated directories.
+
+```js
+import { recommended } from '@eslint-recommended/eslint-config-typescript'
+import { globalIgnores } from 'eslint/config'
+
+export default [
+  globalIgnores(['dist/']),
+  ...recommended,
+  { rules: { 'no-console': 'warn' } }
+]
+```
+
+## 📂 Examples
+
+See the [example files](example/). Run the repository's lint script to check them.
+
+```sh
+npm ci
+npm run lint
+```
+
+## 🧩 Included configs and plugins
+
+- [neostandard](https://github.com/neostandard/neostandard) — Base rules and code style.
+- [@eslint-community/eslint-plugin-eslint-comments](https://github.com/eslint-community/eslint-plugin-eslint-comments) — ESLint directive comment checks.
+- [eslint-plugin-jsdoc](https://github.com/gajus/eslint-plugin-jsdoc) — JSDoc checks for JavaScript and TSDoc-compatible checks for TypeScript.
+- [eslint-plugin-tsdoc](https://tsdoc.org/pages/packages/eslint-plugin-tsdoc/) — TSDoc syntax checks.
+- [typescript-eslint](https://typescript-eslint.io/) — Type-aware rules for TypeScript.
+- [eslint-plugin-regexp](https://github.com/ota-meshi/eslint-plugin-regexp) — Regular expression checks.
+- [eslint-plugin-sonarjs](https://github.com/SonarSource/SonarJS) — Checks for potential bugs and code complexity.
+- [eslint-plugin-unicorn](https://github.com/sindresorhus/eslint-plugin-unicorn) — Additional best-practice rules.
 
 ## Badge
 
-You can use below badge to show that your project is using ESLint Recommended.
+Use this badge to show that your project uses ESLint Recommended.
 
 [![ESLint Recommended](https://img.shields.io/badge/eslint-recommended-%234B32C3)](https://github.com/eslint-recommended)
 
@@ -75,6 +125,6 @@ HTML:
 <a href="https://github.com/eslint-recommended"><img src="https://img.shields.io/badge/eslint-recommended-%234B32C3" alt="ESLint Recommended"></a>
 ```
 
-## Related Packages
+## Related packages
 
 - [@eslint-recommended/eslint-config](https://www.npmjs.com/package/@eslint-recommended/eslint-config)
