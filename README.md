@@ -20,8 +20,9 @@ Recommended ESLint Shareable Config for TypeScript
 
 ## Requirements
 
-- Node.js v22 or later
-- ESLint v8
+- Node.js 22.22.2 or later in the 22.x line, or Node.js 24.15.0 or later
+- ESLint 10.4 or later in the 10.x line
+- TypeScript 4.8.4 through 6.0.x
 
 ## Installation
 
@@ -45,37 +46,15 @@ pnpm add -D @eslint-recommended/eslint-config-typescript
 
 ## Usage
 
-Add `@eslint-recommended/typescript` to the `extends` section of your [ESLint configuration file](https://eslint.org/docs/latest/use/configure/configuration-files-deprecated).
+Import the shareable config from your [Flat Config](https://eslint.org/docs/latest/use/configure/configuration-files) file, such as `eslint.config.mjs`.
 
-JavaScript:
+```js
+import config from '@eslint-recommended/eslint-config-typescript'
 
-```javascript
-module.exports = {
-  extends: [
-    '@eslint-recommended/typescript'
-    // add other rulesets here if needed
-  ]
-}
+export default config
 ```
 
-YAML:
-
-```yaml
-extends:
-  - @eslint-recommended/typescript
-  # add other rulesets here if needed
-```
-
-JSON:
-
-```jsonc
-{
-  "extends": [
-    "@eslint-recommended/typescript"
-    // add other rulesets here if needed
-  ]
-}
-```
+The configuration uses TypeScript's project service for type-aware linting. Include the files you want to lint in your `tsconfig.json`. For JavaScript files outside the TypeScript project, append the `disableTypeChecked` preset from `typescript-eslint` to those file patterns.
 
 ## Badge
 

@@ -1,58 +1,43 @@
 // @ts-check
 
-/** @typedef {import('eslint').ESLint.ConfigData} ConfigData */
+import comments from '@eslint-community/eslint-plugin-eslint-comments/configs'
+import { defineConfig } from 'eslint/config'
+import love from 'eslint-config-love'
+import jsdoc from 'eslint-plugin-jsdoc'
+import regexp from 'eslint-plugin-regexp'
+import sonarjs from 'eslint-plugin-sonarjs'
+import tsdoc from 'eslint-plugin-tsdoc'
+import unicorn from 'eslint-plugin-unicorn'
 
-/**
- * @type {ConfigData}
- * @see https://eslint.org/docs/latest/use/configure/configuration-files-deprecated
- */
-const config = {
-  extends: [
-    'love',
-    'plugin:unicorn/recommended',
-    'plugin:sonarjs/recommended',
-    'plugin:@eslint-community/eslint-comments/recommended',
-    'plugin:regexp/recommended'
-  ],
-  rules: {
-    // Disable because it conflicts with eslint-plugin-regexp.
-    'unicorn/better-regex': 'off'
-  },
-  overrides: [
-    // For JavaScript
-    {
-      files: [
-        '*.js',
-        '*.mjs',
-        '*.cjs',
-        '*.jsx'
-      ],
-      extends: [
-        'plugin:jsdoc/recommended'
-      ],
-      rules: {
-        // see https://typescript-eslint.io/rules/explicit-function-return-type/#configuring-in-a-mixed-jsts-codebase
-        // see https://github.com/mightyiam/eslint-config-love/issues/1525
-        '@typescript-eslint/explicit-function-return-type': 'off'
-      }
-    },
-    // For TypeScript
-    {
-      files: [
-        '*.ts',
-        '*.mts',
-        '*.cts',
-        '*.tsx'
-      ],
-      plugins: [
-        'tsdoc'
-      ],
-      rules: {
-        'tsdoc/syntax': 'warn'
-      }
+export default defineConfig([
+  {
+    files: ['**/*.{js,mjs,cjs,jsx,ts,mts,cts,tsx}'],
+    extends: [
+      love,
+      unicorn.configs.recommended,
+      sonarjs.configs.recommended,
+      regexp.configs['flat/recommended']
+    ],
+    rules: {
+      ...comments.recommended.rules,
+      'unicorn/no-asterisk-prefix-in-documentation-comments': 'off',
+      // Conflicts with eslint-plugin-regexp.
+      'unicorn/better-regex': 'off'
     }
-  ]
-}
-
-// eslint-disable-next-line unicorn/prefer-module
-module.exports = config
+  },
+  {
+    files: ['**/*.{js,mjs,cjs,jsx}'],
+    extends: [jsdoc.configs['flat/recommended']],
+    rules: { '@typescript-eslint/explicit-function-return-type': 'off' }
+  },
+  {
+    files: ['**/*.{ts,mts,cts,tsx}'],
+    plugins: { tsdoc },
+    rules: { 'tsdoc/syntax': 'warn' }
+  },
+  {
+    files: ['**/*.{cjs,cts}'],
+    languageOptions: { sourceType: 'commonjs' },
+    rules: { 'unicorn/prefer-module': 'off' }
+  }
+])

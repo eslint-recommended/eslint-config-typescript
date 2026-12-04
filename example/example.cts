@@ -1,10 +1,12 @@
+'use strict'
+
 // Try ESLint on this file
 
 /**
- * @param userName - user name
+ * @param username - user name
  */
-const sayHello = (userName: string): void => {
-  console.log(`Hello, ${userName}`)
+const sayHello = (username: string): void => {
+  console.log(`Hello, ${username}`)
 }
 
 const myName = 'Alice'
