@@ -1,5 +1,3 @@
-'use strict'
-
 // Try ESLint on this file
 
 /**

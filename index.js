@@ -2,24 +2,25 @@
 
 import comments from '@eslint-community/eslint-plugin-eslint-comments/configs'
 import { defineConfig } from 'eslint/config'
-import love from 'eslint-config-love'
 import jsdoc from 'eslint-plugin-jsdoc'
 import regexp from 'eslint-plugin-regexp'
 import sonarjs from 'eslint-plugin-sonarjs'
 import tsdoc from 'eslint-plugin-tsdoc'
 import unicorn from 'eslint-plugin-unicorn'
+import { neostandard } from 'neostandard'
+import tseslint from 'typescript-eslint'
 
 export default defineConfig([
+  ...neostandard({ ts: true }),
   {
     files: ['**/*.{js,mjs,cjs,jsx,ts,mts,cts,tsx}'],
     extends: [
-      love,
+      comments.recommended,
       unicorn.configs.recommended,
       sonarjs.configs.recommended,
       regexp.configs['flat/recommended']
     ],
     rules: {
-      ...comments.recommended.rules,
       'unicorn/no-asterisk-prefix-in-documentation-comments': 'off',
       // Conflicts with eslint-plugin-regexp.
       'unicorn/better-regex': 'off'
@@ -27,13 +28,22 @@ export default defineConfig([
   },
   {
     files: ['**/*.{js,mjs,cjs,jsx}'],
-    extends: [jsdoc.configs['flat/recommended']],
-    rules: { '@typescript-eslint/explicit-function-return-type': 'off' }
+    extends: [jsdoc.configs['flat/recommended']]
   },
   {
     files: ['**/*.{ts,mts,cts,tsx}'],
+    extends: [tseslint.configs.recommendedTypeCheckedOnly],
+    languageOptions: { parserOptions: { projectService: true } },
     plugins: { tsdoc },
-    rules: { 'tsdoc/syntax': 'warn' }
+    rules: {
+      '@typescript-eslint/explicit-function-return-type': ['error', {
+        allowExpressions: true,
+        allowHigherOrderFunctions: true,
+        allowTypedFunctionExpressions: true,
+        allowDirectConstAssertionInArrowFunctions: true
+      }],
+      'tsdoc/syntax': 'warn'
+    }
   },
   {
     files: ['**/*.{cjs,cts}'],

@@ -10,7 +10,8 @@ Recommended ESLint Shareable Config for TypeScript
 
 `@eslint-recommended/eslint-config-typescript` is using following configurations and plugins.
 
-- [eslint-config-love](https://www.npmjs.com/package/eslint-config-love) (fka [eslint-config-standard-with-typescript](https://www.npmjs.com/package/eslint-config-standard-with-typescript))
+- [neostandard](https://www.npmjs.com/package/neostandard)
+- [typescript-eslint](https://typescript-eslint.io/)
 - [eslint-plugin-unicorn](https://www.npmjs.com/package/eslint-plugin-unicorn)
 - [eslint-plugin-sonarjs](https://www.npmjs.com/package/eslint-plugin-sonarjs)
 - [@eslint-community/eslint-plugin-eslint-comments](https://www.npmjs.com/package/@eslint-community/eslint-plugin-eslint-comments)
@@ -54,7 +55,7 @@ import config from '@eslint-recommended/eslint-config-typescript'
 export default config
 ```
 
-The configuration uses TypeScript's project service for type-aware linting. Include the files you want to lint in your `tsconfig.json`. For JavaScript files outside the TypeScript project, append the `disableTypeChecked` preset from `typescript-eslint` to those file patterns.
+TypeScript files use the project service for type-aware linting and should be included in your `tsconfig.json`. JavaScript files use neostandard and JSDoc rules without requiring a TypeScript project.
 
 ## Badge
 
