@@ -20,7 +20,7 @@ Recommended ESLint Shareable Config for TypeScript
 
 ## Requirements
 
-- Node.js v20 or later
+- Node.js v22 or later
 - ESLint v8
 
 ## Installation
