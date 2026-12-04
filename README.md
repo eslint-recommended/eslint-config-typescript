@@ -1,4 +1,4 @@
-[![npm version](https://badge.fury.io/js/%40eslint-recommended%2Feslint-config-typescript.svg)](https://badge.fury.io/js/%40eslint-recommended%2Feslint-config-typescript)
+[![npm version](https://img.shields.io/npm/v/@eslint-recommended/eslint-config-typescript)](https://www.npmjs.com/package/@eslint-recommended/eslint-config-typescript)
 [![lint](https://github.com/eslint-recommended/eslint-config-typescript/actions/workflows/lint.yml/badge.svg)](https://github.com/eslint-recommended/eslint-config-typescript/actions/workflows/lint.yml)
 [![ESLint Recommended](https://img.shields.io/badge/eslint-recommended-%234B32C3)](https://github.com/eslint-recommended)
 
@@ -6,13 +6,11 @@
 
 Recommended ESLint Flat Config for TypeScript
 
-Use this preset for TypeScript projects, including projects that also contain JavaScript. A single `recommended()` call configures both languages.
-
 ## ✨ Concept
 
-- Uses [neostandard](https://github.com/neostandard/neostandard) for consistent JavaScript and TypeScript style.
-- Adds recommended plugin rules for code quality and documentation comments.
-- Uses the latest JavaScript syntax supported by ESLint.
+- Use this preset for TypeScript projects, including projects that also contain JavaScript. A single `recommended()` call configures both languages.
+- Uses [neostandard](https://github.com/neostandard/neostandard) for consistent JavaScript and TypeScript style and adds recommended plugin rules for code quality and documentation comments.
+- Supports the latest JavaScript syntax available in ESLint.
 
 ## ✅ Requirements
 
@@ -42,31 +40,60 @@ pnpm add -D @eslint-recommended/eslint-config-typescript
 
 ## ⚙️ Configuration files
 
-Choose a format for your [ESLint Flat Config](https://eslint.org/docs/latest/use/configure/configuration-files).
+Choose the format of your ESLint configuration file. See the [ESLint configuration file guide](https://eslint.org/docs/latest/use/configure/configuration-files) for the available formats.
 
-### ES modules
+### JavaScript configuration
+
+#### ES modules
 
 Use `eslint.config.mjs` or `eslint.config.js` in a package with `"type": "module"`.
 
-```js
+```javascript
 import { recommended } from '@eslint-recommended/eslint-config-typescript'
 
 export default recommended()
 ```
 
-### CommonJS
+#### CommonJS
 
-Use `eslint.config.cjs`.
+Use `eslint.config.cjs` or `eslint.config.js` in a package that uses CommonJS.
 
-```js
+```javascript
 const { recommended } = require('@eslint-recommended/eslint-config-typescript')
 
 module.exports = recommended()
 ```
 
-## 📖 Usage
+### TypeScript configuration
 
-The preset covers JavaScript (`.js`, `.mjs`, `.cjs`, `.jsx`) and TypeScript (`.ts`, `.mts`, `.cts`, `.tsx`).
+On Node.js, install [`jiti`](https://github.com/unjs/jiti) 2.2.0 or later to use ESLint's default TypeScript config loader. See the [ESLint guide to TypeScript configuration files](https://eslint.org/docs/latest/use/configure/configuration-files#typescript-configuration-files) for details.
+
+```sh
+npm i -D jiti
+```
+
+#### ES modules
+
+Use `eslint.config.mts` or `eslint.config.ts` in a package with `"type": "module"`.
+
+```typescript
+import { recommended } from '@eslint-recommended/eslint-config-typescript'
+
+export default recommended()
+```
+
+#### CommonJS
+
+Use `eslint.config.cts` or `eslint.config.ts` in a package that uses CommonJS.
+
+```typescript
+const { createRequire } = require('node:module')
+const { recommended } = createRequire(__filename)('@eslint-recommended/eslint-config-typescript')
+
+module.exports = recommended()
+```
+
+## 📖 Usage
 
 Run ESLint from your project root.
 
@@ -74,13 +101,65 @@ Run ESLint from your project root.
 npx eslint .
 ```
 
-## ⚙️ Customization
+By default, the preset lints JavaScript (`.js`, `.mjs`, `.cjs`, `.jsx`) and TypeScript (`.ts`, `.mts`, `.cts`, `.tsx`).
 
-Spread the array returned by `recommended()` into your config and append project-specific rules. Use `globalIgnores()` for generated directories.
+To run ESLint as an npm script, add a `lint` entry to `scripts` in `package.json`.
 
-```js
-import { recommended } from '@eslint-recommended/eslint-config-typescript'
+```json
+{
+  "scripts": {
+    "lint": "eslint ."
+  }
+}
+```
+
+Run the script from your project root.
+
+```sh
+npm run lint
+```
+
+## ⚙️ Options and customization
+
+Pass options to `recommended()` to configure which files and syntax to lint.
+
+### `jsx`
+
+Enables linting for `.jsx` and `.tsx` files.
+
+| Type | Default |
+| --- | --- |
+| `boolean` | `true` |
+
+See the [JSX](example/jsx/eslint.config.js) and [TSX](example/tsx/eslint.config.js) configuration examples.
+
+### `filesJs`
+
+Adds glob patterns for files that should receive JavaScript and JSDoc rules.
+
+| Type | Default |
+| --- | --- |
+| `string[]` | `[]` |
+
+See the [HTML configuration example](example/html/eslint.config.js) for how to lint JavaScript inside `.html` files.
+
+### `filesTs`
+
+Adds glob patterns for files that should receive TypeScript and TSDoc rules.
+
+| Type | Default |
+| --- | --- |
+| `string[]` | `[]` |
+
+See the [Vue with TypeScript configuration example](example/vue/ts/eslint.config.js) for how to lint TypeScript inside `.vue` files.
+
+### Override rules and ignore files
+
+Append your own flat config entries to adjust rule severities. Use `globalIgnores()` for generated directories.
+
+```javascript
 import { globalIgnores } from 'eslint/config'
+import { recommended } from '@eslint-recommended/eslint-config-typescript'
 
 export default [
   globalIgnores(['dist/']),
@@ -89,36 +168,46 @@ export default [
 ]
 ```
 
-### Options
+### Apply the config to specific files
 
-- `filesJs` (`string[]`, default `[]`). Additional paths for JavaScript and JSDoc rules.
-- `filesTs` (`string[]`, default `[]`). Additional paths for TypeScript and TSDoc rules.
-- `jsx` (`boolean`, default `true`). Include `.jsx` and `.tsx` files.
+Use `files` and `extends` to apply the preset to files under `src/`. See the [ESLint guide to combining config arrays](https://eslint.org/docs/latest/use/configure/combine-configs#apply-a-config-array) for details.
+
+```javascript
+import { defineConfig } from 'eslint/config'
+import { recommended } from '@eslint-recommended/eslint-config-typescript'
+
+export default defineConfig([
+  {
+    files: ['src/**'],
+    extends: recommended()
+  }
+])
+```
 
 ## 📂 Examples
 
 - [JavaScript](example/js/)
+- [TypeScript](example/ts/)
 - [JSX](example/jsx/)
+- [TSX](example/tsx/)
 - [JavaScript in HTML](example/html/)
 - [JavaScript code blocks in Markdown](example/markdown/js/)
-- [Vue with JavaScript](example/vue/js/)
-- [TypeScript](example/ts/)
-- [TSX](example/tsx/)
 - [TypeScript code blocks in Markdown](example/markdown/ts/)
+- [Vue with JavaScript](example/vue/js/)
 - [Vue with TypeScript](example/vue/ts/)
 
-Install the repository's development dependencies and run an example from the repository root.
+Install the repository's development dependencies and run the examples from the repository root.
 
 ```sh
 npm ci
 npx eslint example/js
+npx eslint example/ts
 npx eslint example/jsx
+npx eslint example/tsx
 npx eslint example/html
 npx eslint example/markdown/js
-npx eslint example/vue/js
-npx eslint example/ts
-npx eslint example/tsx
 npx eslint example/markdown/ts
+npx eslint example/vue/js
 npx eslint example/vue/ts
 ```
 
