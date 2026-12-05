@@ -13,7 +13,7 @@ Recommended ESLint Flat Config for TypeScript
 - Use this preset for TypeScript projects, including projects that also contain JavaScript. A single `recommended()` call configures both languages.
 - Uses ESLint's [recommended rules](https://eslint.org/docs/latest/use/configure/configuration-files#use-predefined-configurations) to catch common JavaScript errors.
 - Uses [typescript-eslint's recommended rules](https://typescript-eslint.io/users/configs/#recommended) for TypeScript without requiring a TypeScript project configuration.
-- Uses [neostandard](https://github.com/neostandard/neostandard) for consistent JavaScript and TypeScript style.
+- Leaves formatting choices such as semicolons and quotes to each project.
 - Applies each plugin's recommended settings for code quality and documentation comments.
 - Includes only general-purpose plugins in the shared preset.
 - Supports the latest JavaScript syntax available in ESLint.
@@ -190,6 +190,45 @@ export default defineConfig([
 ])
 ```
 
+### Combine with other configs
+
+#### neostandard
+
+Run `npm i -D neostandard` to add Standard-style rules, then apply neostandard before this preset. This order preserves the preset's JavaScript syntax version and CommonJS settings.
+
+Use `ts: true` to apply neostandard to TypeScript and `filesTs` to include `.mts` and `.cts`. If ESLint reports that `@typescript-eslint` is defined twice, deduplicate `@typescript-eslint/eslint-plugin` so both configs use the same installation.
+
+```javascript
+import { recommended } from '@eslint-recommended/eslint-config-typescript'
+import { neostandard } from 'neostandard'
+
+export default [
+  ...neostandard({ ts: true, filesTs: ['**/*.{mts,cts}'] }),
+  ...recommended()
+]
+```
+
+#### Unicorn
+
+Run `npm i -D eslint-plugin-unicorn` and apply its recommended config to the files you want to lint. Disable the asterisk-prefix rule to avoid conflicting with JSDoc formatting.
+
+```javascript
+import { recommended } from '@eslint-recommended/eslint-config-typescript'
+import { defineConfig } from 'eslint/config'
+import unicorn from 'eslint-plugin-unicorn'
+
+export default defineConfig([
+  ...recommended(),
+  {
+    files: ['**/*.{js,mjs,cjs,jsx,ts,mts,cts,tsx}'],
+    extends: [unicorn.configs.recommended],
+    rules: {
+      'unicorn/no-asterisk-prefix-in-documentation-comments': 'off'
+    }
+  }
+])
+```
+
 ## 📂 Examples
 
 - [JavaScript](example/js/)
@@ -221,7 +260,6 @@ npx eslint example/vue/ts
 
 - [@eslint/js](https://github.com/eslint/eslint/tree/main/packages/js) — ESLint's recommended rules for JavaScript.
 - [typescript-eslint](https://typescript-eslint.io/) — Recommended rules for TypeScript.
-- [neostandard](https://github.com/neostandard/neostandard) — Base rules and code style.
 - [@eslint-community/eslint-plugin-eslint-comments](https://github.com/eslint-community/eslint-plugin-eslint-comments) — ESLint directive comment checks.
 - [eslint-plugin-jsdoc](https://github.com/gajus/eslint-plugin-jsdoc) — JSDoc checks for JavaScript and TSDoc-compatible checks for TypeScript.
 - [eslint-plugin-tsdoc](https://tsdoc.org/pages/packages/eslint-plugin-tsdoc/) — TSDoc syntax checks.

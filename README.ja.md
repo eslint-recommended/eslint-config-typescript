@@ -13,7 +13,7 @@ TypeScript向けの推奨 ESLint Flat Config
 - TypeScriptを使うプロジェクト向けのプリセットです。JavaScriptとTypeScriptが混在する場合も、`recommended()` を一度呼び出すだけで両方に設定が適用されます。
 - ESLint公式の[推奨ルール](https://eslint.org/docs/latest/use/configure/configuration-files#use-predefined-configurations)でJavaScriptのよくあるミスを検出します。
 - [typescript-eslintの推奨ルール](https://typescript-eslint.io/users/configs/#recommended)をTypeScriptに適用します。TypeScriptのプロジェクト設定は不要です。
-- [neostandard](https://github.com/neostandard/neostandard) でJavaScriptとTypeScriptのコードスタイルを統一します。
+- セミコロンやクォートなどの書式は、プロジェクトの設定に委ねます。
 - 各プラグインの推奨設定を使って、コード品質とドキュメントコメントを検査します。
 - 共有プリセットには、ライブラリやフレームワークを問わず使える汎用プラグインだけを含めます。
 - ESLintが対応する最新のJavaScript構文を使えます。
@@ -190,6 +190,45 @@ export default defineConfig([
 ])
 ```
 
+### 他の設定と併用する
+
+#### neostandard
+
+Standard系の書式とルールを使うには、`npm i -D neostandard` でインストールし、この共有設定より先に適用します。この順序で、共有設定のJavaScript構文バージョンとCommonJSの設定を維持できます。
+
+TypeScriptにも適用するには `ts: true` を指定し、`.mts` と `.cts` は `filesTs` で追加します。ESLintが `@typescript-eslint` の重複定義を報告する場合は、両方の設定が同じ `@typescript-eslint/eslint-plugin` を使うように依存関係を重複排除してください。
+
+```javascript
+import { recommended } from '@eslint-recommended/eslint-config-typescript'
+import { neostandard } from 'neostandard'
+
+export default [
+  ...neostandard({ ts: true, filesTs: ['**/*.{mts,cts}'] }),
+  ...recommended()
+]
+```
+
+#### Unicorn
+
+`npm i -D eslint-plugin-unicorn` でインストールし、対象ファイルに推奨設定を追加します。JSDocの整形と競合するアスタリスクのルールを無効にします。
+
+```javascript
+import { recommended } from '@eslint-recommended/eslint-config-typescript'
+import { defineConfig } from 'eslint/config'
+import unicorn from 'eslint-plugin-unicorn'
+
+export default defineConfig([
+  ...recommended(),
+  {
+    files: ['**/*.{js,mjs,cjs,jsx,ts,mts,cts,tsx}'],
+    extends: [unicorn.configs.recommended],
+    rules: {
+      'unicorn/no-asterisk-prefix-in-documentation-comments': 'off'
+    }
+  }
+])
+```
+
 ## 📂 サンプル
 
 - [JavaScript](example/js/)
@@ -221,7 +260,6 @@ npx eslint example/vue/ts
 
 - [@eslint/js](https://github.com/eslint/eslint/tree/main/packages/js) — ESLint公式のJavaScript向け推奨ルール
 - [typescript-eslint](https://typescript-eslint.io/) — TypeScript向けの推奨ルール
-- [neostandard](https://github.com/neostandard/neostandard) — 基本ルールとコードスタイル
 - [@eslint-community/eslint-plugin-eslint-comments](https://github.com/eslint-community/eslint-plugin-eslint-comments) — ESLintの設定ディレクティブを含むコメントの検査
 - [eslint-plugin-jsdoc](https://github.com/gajus/eslint-plugin-jsdoc) — JavaScriptのJSDoc検査と、TypeScriptのTSDoc互換の検査
 - [eslint-plugin-tsdoc](https://tsdoc.org/pages/packages/eslint-plugin-tsdoc/) — TSDocの構文検査
