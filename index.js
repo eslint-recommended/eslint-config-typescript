@@ -1,6 +1,7 @@
 // @ts-check
 
 import comments from '@eslint-community/eslint-plugin-eslint-comments/configs'
+import js from '@eslint/js'
 import { defineConfig } from 'eslint/config'
 import jsdoc from 'eslint-plugin-jsdoc'
 import sonarjs from 'eslint-plugin-sonarjs'
@@ -19,6 +20,11 @@ export function recommended ({ filesJs = [], filesTs = [], jsx = true } = {}) {
   const tsFiles = ['**/*.{ts,mts,cts}', ...(jsx ? ['**/*.tsx'] : []), ...filesTs]
 
   return defineConfig([
+    {
+      name: '@eslint-recommended/eslint-config-typescript/javascript-recommended',
+      files: jsFiles,
+      extends: [js.configs.recommended]
+    },
     {
       name: '@eslint-recommended/eslint-config-typescript/base',
       files: [...jsFiles, ...tsFiles],

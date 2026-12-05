@@ -11,6 +11,7 @@ Recommended ESLint Flat Config for TypeScript
 ## ✨ Concept
 
 - Use this preset for TypeScript projects, including projects that also contain JavaScript. A single `recommended()` call configures both languages.
+- Uses ESLint's [recommended rules](https://eslint.org/docs/latest/use/configure/configuration-files#use-predefined-configurations) to catch common JavaScript errors.
 - Uses [neostandard](https://github.com/neostandard/neostandard) for consistent JavaScript and TypeScript style.
 - Applies each plugin's recommended settings for code quality and documentation comments.
 - Includes only general-purpose plugins in the shared preset.
@@ -217,6 +218,7 @@ npx eslint example/vue/ts
 
 ## 🧩 Included configs and plugins
 
+- [@eslint/js](https://github.com/eslint/eslint/tree/main/packages/js) — ESLint's recommended rules for JavaScript.
 - [neostandard](https://github.com/neostandard/neostandard) — Base rules and code style.
 - [@eslint-community/eslint-plugin-eslint-comments](https://github.com/eslint-community/eslint-plugin-eslint-comments) — ESLint directive comment checks.
 - [eslint-plugin-jsdoc](https://github.com/gajus/eslint-plugin-jsdoc) — JSDoc checks for JavaScript and TSDoc-compatible checks for TypeScript.
