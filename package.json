@@ -1,6 +1,6 @@
 {
   "name": "@eslint-recommended/eslint-config-typescript",
-  "version": "50.1.0",
+  "version": "51.0.0",
   "description": "Recommended ESLint Flat Config for TypeScript",
   "scripts": {
     "lint": "eslint .",
