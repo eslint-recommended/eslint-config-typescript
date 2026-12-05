@@ -19,25 +19,25 @@ Recommended ESLint Flat Config for TypeScript
 
 ## ✅ Requirements
 
-- Node.js `^22.22.2 || >=24.15.0`
-- ESLint `^10.4.0`
-- TypeScript `>=4.8.4 <6.1.0`
+- [Node.js](https://nodejs.org/en) `^22.22.2 || >=24.15.0`
+- [ESLint](https://eslint.org/) `^10.4.0`
+- [TypeScript](https://www.typescriptlang.org/) `>=4.8.4 <6.1.0`
 
 ## ⬇️ Installation
 
-**npm**
+**[npm](https://docs.npmjs.com/)**
 
 ```sh
 npm i -D @eslint-recommended/eslint-config-typescript
 ```
 
-**Yarn**
+**[Yarn](https://yarnpkg.com/)**
 
 ```sh
 yarn add -D @eslint-recommended/eslint-config-typescript
 ```
 
-**pnpm**
+**[pnpm](https://pnpm.io/)**
 
 ```sh
 pnpm add -D @eslint-recommended/eslint-config-typescript
@@ -194,7 +194,7 @@ Add other shared configs to the same Flat Config array as `recommended()`. Later
 
 #### neostandard
 
-To use neostandard, run `npm i -D neostandard` and apply it after `recommended()`.
+To use [neostandard](https://github.com/neostandard/neostandard), run `npm i -D neostandard` and apply it after `recommended()`.
 
 ```javascript
 import { recommended } from '@eslint-recommended/eslint-config-typescript'
@@ -206,7 +206,7 @@ export default [
 ]
 ```
 
-To include `.mts` and `.cts` in neostandard's scope, add `filesTs: ['**/*.{mts,cts}']` alongside `ts: true`. If ESLint reports that `@typescript-eslint` is defined twice, deduplicate `@typescript-eslint/eslint-plugin` so both configs use the same installation.
+To include `.mts` and `.cts` in neostandard's scope, add `filesTs: ['**/*.{mts,cts}']` alongside `ts: true`. If ESLint reports that `@typescript-eslint` is defined twice, deduplicate [`@typescript-eslint/eslint-plugin`](https://typescript-eslint.io/packages/eslint-plugin/) so both configs use the same installation.
 
 ##### Use newer syntax
 

@@ -19,25 +19,25 @@ TypeScript向けの推奨 ESLint Flat Config
 
 ## ✅ 動作要件
 
-- Node.js `^22.22.2 || >=24.15.0`
-- ESLint `^10.4.0`
-- TypeScript `>=4.8.4 <6.1.0`
+- [Node.js](https://nodejs.org/en) `^22.22.2 || >=24.15.0`
+- [ESLint](https://eslint.org/) `^10.4.0`
+- [TypeScript](https://www.typescriptlang.org/) `>=4.8.4 <6.1.0`
 
 ## ⬇️ インストール
 
-**npm**
+**[npm](https://docs.npmjs.com/)**
 
 ```sh
 npm i -D @eslint-recommended/eslint-config-typescript
 ```
 
-**Yarn**
+**[Yarn](https://yarnpkg.com/)**
 
 ```sh
 yarn add -D @eslint-recommended/eslint-config-typescript
 ```
 
-**pnpm**
+**[pnpm](https://pnpm.io/)**
 
 ```sh
 pnpm add -D @eslint-recommended/eslint-config-typescript
@@ -194,7 +194,7 @@ export default defineConfig([
 
 #### neostandard
 
-neostandardを使うには、`npm i -D neostandard` でインストールし、`recommended()` の後に適用します。
+[neostandard](https://github.com/neostandard/neostandard)を使うには、`npm i -D neostandard` でインストールし、`recommended()` の後に適用します。
 
 ```javascript
 import { recommended } from '@eslint-recommended/eslint-config-typescript'
@@ -206,7 +206,7 @@ export default [
 ]
 ```
 
-`.mts` と `.cts` にも neostandard を適用するには、`ts: true` に加えて `filesTs: ['**/*.{mts,cts}']` を指定します。ESLintが `@typescript-eslint` の重複定義を報告する場合は、両方の設定で同じ `@typescript-eslint/eslint-plugin` を使うように依存関係を重複排除してください。
+`.mts` と `.cts` にも neostandard を適用するには、`ts: true` に加えて `filesTs: ['**/*.{mts,cts}']` を指定します。ESLintが `@typescript-eslint` の重複定義を報告する場合は、両方の設定で同じ [`@typescript-eslint/eslint-plugin`](https://typescript-eslint.io/packages/eslint-plugin/) を使うように依存関係を重複排除してください。
 
 ##### 新しい構文を使う
 
