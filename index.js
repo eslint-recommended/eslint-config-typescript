@@ -6,7 +6,7 @@ import { defineConfig } from 'eslint/config'
 import jsdoc from 'eslint-plugin-jsdoc'
 import sonarjs from 'eslint-plugin-sonarjs'
 import tsdoc from 'eslint-plugin-tsdoc'
-import { neostandard } from 'neostandard'
+import { neostandard, plugins } from 'neostandard'
 
 /**
  * @param {object} [options] - Options for file matching and JSX support.
@@ -35,6 +35,12 @@ export function recommended ({ filesJs = [], filesTs = [], jsx = true } = {}) {
       ],
       // Override neostandard's ES2022 setting to allow the latest syntax ESLint supports.
       languageOptions: { ecmaVersion: 'latest' }
+    },
+    {
+      name: '@eslint-recommended/eslint-config-typescript/typescript-recommended',
+      files: tsFiles,
+      // Use the plugin preset directly to avoid inferring tsconfig roots from the call stack.
+      extends: [plugins['typescript-eslint'].plugin.configs['flat/recommended']]
     },
     {
       name: '@eslint-recommended/eslint-config-typescript/jsdoc',

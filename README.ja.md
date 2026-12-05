@@ -12,6 +12,7 @@ TypeScript向けの推奨 ESLint Flat Config
 
 - TypeScriptを使うプロジェクト向けのプリセットです。JavaScriptとTypeScriptが混在する場合も、`recommended()` を一度呼び出すだけで両方に設定が適用されます。
 - ESLint公式の[推奨ルール](https://eslint.org/docs/latest/use/configure/configuration-files#use-predefined-configurations)でJavaScriptのよくあるミスを検出します。
+- [typescript-eslintの推奨ルール](https://typescript-eslint.io/users/configs/#recommended)をTypeScriptに適用します。TypeScriptのプロジェクト設定は不要です。
 - [neostandard](https://github.com/neostandard/neostandard) でJavaScriptとTypeScriptのコードスタイルを統一します。
 - 各プラグインの推奨設定を使って、コード品質とドキュメントコメントを検査します。
 - 共有プリセットには、ライブラリやフレームワークを問わず使える汎用プラグインだけを含めます。
@@ -219,6 +220,7 @@ npx eslint example/vue/ts
 ## 🧩 使用している設定とプラグイン
 
 - [@eslint/js](https://github.com/eslint/eslint/tree/main/packages/js) — ESLint公式のJavaScript向け推奨ルール
+- [typescript-eslint](https://typescript-eslint.io/) — TypeScript向けの推奨ルール
 - [neostandard](https://github.com/neostandard/neostandard) — 基本ルールとコードスタイル
 - [@eslint-community/eslint-plugin-eslint-comments](https://github.com/eslint-community/eslint-plugin-eslint-comments) — ESLintの設定ディレクティブを含むコメントの検査
 - [eslint-plugin-jsdoc](https://github.com/gajus/eslint-plugin-jsdoc) — JavaScriptのJSDoc検査と、TypeScriptのTSDoc互換の検査
