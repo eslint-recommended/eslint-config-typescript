@@ -121,6 +121,10 @@ npmスクリプトとしてESLintを実行する場合は、`package.json` の `
 npm run lint
 ```
 
+## 🔄 Flat Configへの移行
+
+従来のプリセットからアップグレードする場合は、上記のFlat Configの設定に切り替えてください。UnicornとJSDocの推奨設定ではドキュメントコメントの自動修正が競合するため、今回のリリースでは従来のプリセットに含まれていたUnicornのルールを削除します。
+
 ## ⚙️ オプションとカスタマイズ
 
 `recommended()` のオプションで、lintの対象となるファイルと構文を指定できます。
@@ -220,7 +224,6 @@ npx eslint example/vue/ts
 - [eslint-plugin-jsdoc](https://github.com/gajus/eslint-plugin-jsdoc) — JavaScriptのJSDoc検査と、TypeScriptのTSDoc互換の検査
 - [eslint-plugin-tsdoc](https://tsdoc.org/pages/packages/eslint-plugin-tsdoc/) — TSDocの構文検査
 - [eslint-plugin-sonarjs](https://github.com/SonarSource/SonarJS) — 潜在的なバグとコードの複雑さの検査
-- [eslint-plugin-unicorn](https://github.com/sindresorhus/eslint-plugin-unicorn) — ベストプラクティスに沿った追加ルール
 
 ## 🧑‍💻 開発
 

@@ -121,6 +121,10 @@ Run the script from your project root.
 npm run lint
 ```
 
+## 🔄 Migrating to Flat Config
+
+When upgrading from the legacy preset, switch to the Flat Config setup above. This release removes the Unicorn rules included in the previous preset because the recommended Unicorn and JSDoc presets apply conflicting fixes to documentation comments.
+
 ## ⚙️ Options and customization
 
 Pass options to `recommended()` to configure which files and syntax to lint.
@@ -220,7 +224,6 @@ npx eslint example/vue/ts
 - [eslint-plugin-jsdoc](https://github.com/gajus/eslint-plugin-jsdoc) — JSDoc checks for JavaScript and TSDoc-compatible checks for TypeScript.
 - [eslint-plugin-tsdoc](https://tsdoc.org/pages/packages/eslint-plugin-tsdoc/) — TSDoc syntax checks.
 - [eslint-plugin-sonarjs](https://github.com/SonarSource/SonarJS) — Checks for potential bugs and code complexity.
-- [eslint-plugin-unicorn](https://github.com/sindresorhus/eslint-plugin-unicorn) — Additional best-practice rules.
 
 ## 🧑‍💻 Development
 
