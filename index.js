@@ -6,7 +6,6 @@ import ts from '@typescript-eslint/eslint-plugin'
 import { defineConfig } from 'eslint/config'
 import jsdoc from 'eslint-plugin-jsdoc'
 import tsdoc from 'eslint-plugin-tsdoc'
-import globals from 'globals'
 
 // The plugin types this flat preset as a legacy config, but exports an array.
 const tsRecommended = /** @type {import('eslint').Linter.Config[]} */ (
@@ -30,11 +29,7 @@ export function recommended ({ filesJs = [], filesTs = [], jsx = true } = {}) {
       extends: [
         js.configs.recommended,
         comments.recommended
-      ],
-      languageOptions: {
-        ecmaVersion: 'latest',
-        globals: { ...globals.node, document: 'readonly', navigator: 'readonly', window: 'readonly' }
-      }
+      ]
     },
     // Include custom TypeScript files in the preset's ESLint compatibility layer.
     ...tsRecommended.map(config => ({ ...config, files: tsFiles })),
@@ -57,7 +52,8 @@ export function recommended ({ filesJs = [], filesTs = [], jsx = true } = {}) {
     }] : []),
     {
       name: '@eslint-recommended/eslint-config-typescript/commonjs',
-      files: ['**/*.{cjs,cts}'],
+      files: ['**/*.cts'],
+      // typescript-eslint's base config sets sourceType to module.
       languageOptions: { sourceType: 'commonjs' }
     }
   ])

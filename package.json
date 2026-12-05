@@ -15,8 +15,7 @@
   },
   "dependencies": {
     "@eslint/js": "10.0.1",
-    "@typescript-eslint/eslint-plugin": "8.74.0",
-    "globals": "17.14.0"
+    "@typescript-eslint/eslint-plugin": "8.74.0"
   },
   "peerDependencies": {
     "@eslint-community/eslint-plugin-eslint-comments": "^4.8.1",
@@ -36,6 +35,7 @@
     "eslint-plugin-jsdoc": "65.5.7",
     "eslint-plugin-tsdoc": "0.5.4",
     "eslint-plugin-vue": "10.12.1",
+    "globals": "17.14.0",
     "neostandard": "0.14.1",
     "typescript": "5.5.2",
     "vue-eslint-parser": "10.4.2"
