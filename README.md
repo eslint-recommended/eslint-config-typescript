@@ -108,6 +108,8 @@ npx eslint .
 
 By default, the preset lints JavaScript (`.js`, `.mjs`, `.cjs`, `.jsx`) and TypeScript (`.ts`, `.mts`, `.cts`, `.tsx`).
 
+Set ESLint's [`languageOptions.globals`](https://eslint.org/docs/latest/use/configure/language-options#predefined-global-variables) if your code uses runtime globals such as `console` or `process`.
+
 To run ESLint as an npm script, add a `lint` entry to `scripts` in `package.json`.
 
 ```json
@@ -183,10 +185,6 @@ export default defineConfig([
   }
 ])
 ```
-
-### Configure environment globals
-
-If your code uses runtime globals such as `process` or `window`, configure `languageOptions.globals` for the relevant files. See [ESLint's guide to predefined globals](https://eslint.org/docs/latest/use/configure/language-options#predefined-global-variables).
 
 ### Combine with other configs
 
