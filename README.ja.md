@@ -28,19 +28,19 @@ TypeScript向けの推奨 ESLint Flat Config
 **[npm](https://docs.npmjs.com/)**
 
 ```sh
-npm i -D @eslint-recommended/eslint-config-typescript
+npm i -D eslint@^10.4.0 "typescript@>=4.8.4 <6.1.0" @eslint-recommended/eslint-config-typescript
 ```
 
 **[Yarn](https://yarnpkg.com/)**
 
 ```sh
-yarn add -D @eslint-recommended/eslint-config-typescript
+yarn add -D eslint@^10.4.0 "typescript@>=4.8.4 <6.1.0" @eslint-recommended/eslint-config-typescript
 ```
 
 **[pnpm](https://pnpm.io/)**
 
 ```sh
-pnpm add -D @eslint-recommended/eslint-config-typescript
+pnpm add -D eslint@^10.4.0 "typescript@>=4.8.4 <6.1.0" @eslint-recommended/eslint-config-typescript
 ```
 
 ## ⚙️ 設定ファイル
@@ -94,6 +94,8 @@ CommonJSで設定を書く場合は、上の [`eslint.config.cjs` の例](#commo
 ```sh
 npx eslint .
 ```
+
+Yarn Plug'n'Playを使う場合は、`yarn eslint . --ignore-pattern '.pnp.*'` で生成されたローダーファイルを除外します。
 
 既定でJavaScript（`.js`、`.mjs`、`.cjs`、`.jsx`）とTypeScript（`.ts`、`.mts`、`.cts`、`.tsx`）がlintの対象になります。
 

@@ -28,19 +28,19 @@ Recommended ESLint Flat Config for TypeScript
 **[npm](https://docs.npmjs.com/)**
 
 ```sh
-npm i -D @eslint-recommended/eslint-config-typescript
+npm i -D eslint@^10.4.0 "typescript@>=4.8.4 <6.1.0" @eslint-recommended/eslint-config-typescript
 ```
 
 **[Yarn](https://yarnpkg.com/)**
 
 ```sh
-yarn add -D @eslint-recommended/eslint-config-typescript
+yarn add -D eslint@^10.4.0 "typescript@>=4.8.4 <6.1.0" @eslint-recommended/eslint-config-typescript
 ```
 
 **[pnpm](https://pnpm.io/)**
 
 ```sh
-pnpm add -D @eslint-recommended/eslint-config-typescript
+pnpm add -D eslint@^10.4.0 "typescript@>=4.8.4 <6.1.0" @eslint-recommended/eslint-config-typescript
 ```
 
 ## ⚙️ Configuration files
@@ -94,6 +94,8 @@ Run ESLint from your project root.
 ```sh
 npx eslint .
 ```
+
+With Yarn Plug'n'Play, run `yarn eslint . --ignore-pattern '.pnp.*'` to skip Yarn's generated loader files.
 
 By default, the preset lints JavaScript (`.js`, `.mjs`, `.cjs`, `.jsx`) and TypeScript (`.ts`, `.mts`, `.cts`, `.tsx`).
 
