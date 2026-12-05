@@ -126,7 +126,7 @@ npm run lint
 
 ## ⚙️ オプションとカスタマイズ
 
-`recommended()` は既定で `.jsx` と `.tsx` をlintの対象にします。以下のオプションで対象ファイルのパターンを追加できます。
+`recommended()` は既定で JavaScriptの `.js`・`.mjs`・`.cjs`・`.jsx` と、TypeScriptの `.ts`・`.mts`・`.cts`・`.tsx` をlintの対象にします。以下のオプションで対象ファイルのパターンを追加できます。
 
 ### `filesJs`
 
