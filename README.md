@@ -192,7 +192,9 @@ export default defineConfig([
 
 ### Combine with neostandard
 
-Run `npm i -D neostandard` to add Standard-style rules, then apply neostandard before this preset. This order preserves the preset's JavaScript syntax version and CommonJS settings.
+Run `npm i -D neostandard` to add Standard-style rules, then apply neostandard after `recommended()`. Where the settings overlap, neostandard takes precedence.
+
+neostandard 0.14.1 sets the syntax version to ES2022. If your project uses newer syntax or CommonJS `.cjs` or `.cts` files, set the corresponding `languageOptions` in a final config entry.
 
 Use `ts: true` to apply neostandard to TypeScript and `filesTs` to include `.mts` and `.cts`. If ESLint reports that `@typescript-eslint` is defined twice, deduplicate `@typescript-eslint/eslint-plugin` so both configs use the same installation.
 
@@ -201,8 +203,8 @@ import { recommended } from '@eslint-recommended/eslint-config-typescript'
 import { neostandard } from 'neostandard'
 
 export default [
-  ...neostandard({ ts: true, filesTs: ['**/*.{mts,cts}'] }),
-  ...recommended()
+  ...recommended(),
+  ...neostandard({ ts: true, filesTs: ['**/*.{mts,cts}'] })
 ]
 ```
 

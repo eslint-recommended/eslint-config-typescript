@@ -192,7 +192,9 @@ export default defineConfig([
 
 ### neostandardと併用する
 
-Standard系の書式とルールを使うには、`npm i -D neostandard` でインストールし、この共有設定より先に適用します。この順序で、共有設定のJavaScript構文バージョンとCommonJSの設定を維持できます。
+Standard系の書式とルールを使うには、`npm i -D neostandard` でインストールし、`recommended()` の後に適用します。重複する設定では `neostandard` が優先されます。
+
+neostandard 0.14.1では構文バージョンがES2022になります。新しい構文や CommonJS の `.cjs`・`.cts` を使う場合は、必要な `languageOptions` を最後に指定してください。
 
 TypeScriptにも適用するには `ts: true` を指定し、`.mts` と `.cts` は `filesTs` で追加します。ESLintが `@typescript-eslint` の重複定義を報告する場合は、両方の設定が同じ `@typescript-eslint/eslint-plugin` を使うように依存関係を重複排除してください。
 
@@ -201,8 +203,8 @@ import { recommended } from '@eslint-recommended/eslint-config-typescript'
 import { neostandard } from 'neostandard'
 
 export default [
-  ...neostandard({ ts: true, filesTs: ['**/*.{mts,cts}'] }),
-  ...recommended()
+  ...recommended(),
+  ...neostandard({ ts: true, filesTs: ['**/*.{mts,cts}'] })
 ]
 ```
 
