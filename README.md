@@ -11,8 +11,12 @@ Recommended ESLint Flat Config for TypeScript
 ## ✨ Concept
 
 - Use this preset for TypeScript projects, including projects that also contain JavaScript. A single `recommended()` call configures both languages.
-- Uses [neostandard](https://github.com/neostandard/neostandard) for consistent JavaScript and TypeScript style and adds recommended plugin rules for code quality and documentation comments.
+- Uses [neostandard](https://github.com/neostandard/neostandard) for consistent JavaScript and TypeScript style.
+- Applies each plugin's recommended settings for code quality and documentation comments.
+- Includes only general-purpose plugins in the shared preset.
 - Supports the latest JavaScript syntax available in ESLint.
+
+See the [ESLint Recommended policies](https://github.com/eslint-recommended/.github/blob/main/profile/README.md#policies).
 
 ## ✅ Requirements
 
