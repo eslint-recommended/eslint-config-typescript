@@ -150,7 +150,7 @@ TypeScriptとTSDocのルールを適用するファイルのグロブパター�
 
 ### ルールの上書きとファイルの除外
 
-ルールの重大度を変更するには、Flat Configの配列に独自の設定を追加します。生成先のディレクトリは `globalIgnores()` で除外できます。
+ルールの追加や、既存ルールの有効・無効、重大度、オプションの変更は、`recommended()` の後に設定を追加して行います。生成先のディレクトリは `globalIgnores()` で除外できます。
 
 ```javascript
 import { globalIgnores } from 'eslint/config'
@@ -159,7 +159,12 @@ import { recommended } from '@eslint-recommended/eslint-config-typescript'
 export default [
   globalIgnores(['dist/']),
   ...recommended(),
-  { rules: { 'no-console': 'warn' } }
+  {
+    rules: {
+      'no-console': 'warn',
+      'no-empty': ['error', { allowEmptyCatch: true }]
+    }
+  }
 ]
 ```
 
