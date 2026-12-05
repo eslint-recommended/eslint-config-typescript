@@ -35,7 +35,7 @@
     "eslint-plugin-html": "8.2.1",
     "eslint-plugin-vue": "10.12.1",
     "neostandard": "0.14.1",
-    "typescript": "5.5.2",
+    "typescript": "5.5.4",
     "vue-eslint-parser": "10.4.2"
   },
   "repository": {
