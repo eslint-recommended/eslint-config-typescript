@@ -13,15 +13,14 @@ const tsRecommended = /** @type {import('eslint').Linter.Config[]} */ (
 )
 
 /**
- * @param {object} [options] - Options for file matching and JSX support.
+ * @param {object} [options] - Options for file matching.
  * @param {string[]} [options.filesJs] - Additional JavaScript file patterns.
  * @param {string[]} [options.filesTs] - Additional TypeScript file patterns.
- * @param {boolean} [options.jsx] - Whether to include JSX and TSX files.
  * @returns {import('eslint').Linter.Config[]} A flat config array.
  */
-export function recommended ({ filesJs = [], filesTs = [], jsx = true } = {}) {
-  const jsFiles = ['**/*.{js,mjs,cjs}', ...(jsx ? ['**/*.jsx'] : []), ...filesJs]
-  const tsFiles = ['**/*.{ts,mts,cts}', ...(jsx ? ['**/*.tsx'] : []), ...filesTs]
+export function recommended ({ filesJs = [], filesTs = [] } = {}) {
+  const jsFiles = ['**/*.{js,mjs,cjs}', '**/*.jsx', ...filesJs]
+  const tsFiles = ['**/*.{ts,mts,cts}', '**/*.tsx', ...filesTs]
   return defineConfig([
     {
       name: '@eslint-recommended/eslint-config-typescript/base',
@@ -45,11 +44,11 @@ export function recommended ({ filesJs = [], filesTs = [], jsx = true } = {}) {
       plugins: { tsdoc },
       rules: { 'tsdoc/syntax': 'warn' }
     },
-    ...(jsx ? [{
+    {
       name: '@eslint-recommended/eslint-config-typescript/jsx',
       files: ['**/*.jsx'],
       languageOptions: { parserOptions: { ecmaFeatures: { jsx: true } } }
-    }] : []),
+    },
     {
       name: '@eslint-recommended/eslint-config-typescript/commonjs',
       files: ['**/*.cts'],
