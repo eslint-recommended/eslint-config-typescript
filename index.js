@@ -5,7 +5,6 @@ import js from '@eslint/js'
 import ts from '@typescript-eslint/eslint-plugin'
 import { defineConfig } from 'eslint/config'
 import jsdoc from 'eslint-plugin-jsdoc'
-import sonarjs from 'eslint-plugin-sonarjs'
 import tsdoc from 'eslint-plugin-tsdoc'
 import globals from 'globals'
 
@@ -30,8 +29,7 @@ export function recommended ({ filesJs = [], filesTs = [], jsx = true } = {}) {
       files: [...jsFiles, ...tsFiles],
       extends: [
         js.configs.recommended,
-        comments.recommended,
-        sonarjs.configs.recommended
+        comments.recommended
       ],
       languageOptions: {
         ecmaVersion: 'latest',

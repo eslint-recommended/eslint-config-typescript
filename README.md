@@ -229,6 +229,24 @@ export default defineConfig([
 ])
 ```
 
+#### SonarJS
+
+Run `npm i -D eslint-plugin-sonarjs` and apply its recommended config to files where you want additional checks for potential bugs and code complexity.
+
+```javascript
+import { recommended } from '@eslint-recommended/eslint-config-typescript'
+import { defineConfig } from 'eslint/config'
+import sonarjs from 'eslint-plugin-sonarjs'
+
+export default defineConfig([
+  ...recommended(),
+  {
+    files: ['**/*.{js,mjs,cjs,jsx,ts,mts,cts,tsx}'],
+    extends: [sonarjs.configs.recommended]
+  }
+])
+```
+
 ## 📂 Examples
 
 - [JavaScript](example/js/)
@@ -263,7 +281,6 @@ npx eslint example/vue/ts
 - [@eslint-community/eslint-plugin-eslint-comments](https://github.com/eslint-community/eslint-plugin-eslint-comments) — ESLint directive comment checks.
 - [eslint-plugin-jsdoc](https://github.com/gajus/eslint-plugin-jsdoc) — JSDoc checks for JavaScript and TSDoc-compatible checks for TypeScript.
 - [eslint-plugin-tsdoc](https://tsdoc.org/pages/packages/eslint-plugin-tsdoc/) — TSDoc syntax checks.
-- [eslint-plugin-sonarjs](https://github.com/SonarSource/SonarJS) — Checks for potential bugs and code complexity.
 
 ## 🧑‍💻 Development
 

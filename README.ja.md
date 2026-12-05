@@ -229,6 +229,24 @@ export default defineConfig([
 ])
 ```
 
+#### SonarJS
+
+`npm i -D eslint-plugin-sonarjs` でインストールし、バグの可能性やコードの複雑さを検査したいファイルにSonarJSの推奨設定を追加します。
+
+```javascript
+import { recommended } from '@eslint-recommended/eslint-config-typescript'
+import { defineConfig } from 'eslint/config'
+import sonarjs from 'eslint-plugin-sonarjs'
+
+export default defineConfig([
+  ...recommended(),
+  {
+    files: ['**/*.{js,mjs,cjs,jsx,ts,mts,cts,tsx}'],
+    extends: [sonarjs.configs.recommended]
+  }
+])
+```
+
 ## 📂 サンプル
 
 - [JavaScript](example/js/)
@@ -263,7 +281,6 @@ npx eslint example/vue/ts
 - [@eslint-community/eslint-plugin-eslint-comments](https://github.com/eslint-community/eslint-plugin-eslint-comments) — ESLintの設定ディレクティブを含むコメントの検査
 - [eslint-plugin-jsdoc](https://github.com/gajus/eslint-plugin-jsdoc) — JavaScriptのJSDoc検査と、TypeScriptのTSDoc互換の検査
 - [eslint-plugin-tsdoc](https://tsdoc.org/pages/packages/eslint-plugin-tsdoc/) — TSDocの構文検査
-- [eslint-plugin-sonarjs](https://github.com/SonarSource/SonarJS) — 潜在的なバグとコードの複雑さの検査
 
 ## 🧑‍💻 開発
 
