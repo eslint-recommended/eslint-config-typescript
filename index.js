@@ -1,58 +1,57 @@
 // @ts-check
 
-/** @typedef {import('eslint').ESLint.ConfigData} ConfigData */
+import comments from '@eslint-community/eslint-plugin-eslint-comments/configs'
+import js from '@eslint/js'
+import ts from '@typescript-eslint/eslint-plugin'
+import { defineConfig } from 'eslint/config'
+import jsdoc from 'eslint-plugin-jsdoc'
+import tsdoc from 'eslint-plugin-tsdoc'
+
+// The plugin types this flat preset as a legacy config, but exports an array.
+const tsRecommended = /** @type {import('eslint').Linter.Config[]} */ (
+  /** @type {unknown} */ (ts.configs['flat/recommended'])
+)
 
 /**
- * @type {ConfigData}
- * @see https://eslint.org/docs/latest/use/configure/configuration-files-deprecated
+ * @param {import('./index.d.ts').Options} [options] - Options for file matching.
+ * @returns {import('eslint').Linter.Config[]} A flat config array.
  */
-const config = {
-  extends: [
-    'love',
-    'plugin:unicorn/recommended',
-    'plugin:sonarjs/recommended',
-    'plugin:@eslint-community/eslint-comments/recommended',
-    'plugin:regexp/recommended'
-  ],
-  rules: {
-    // Disable because it conflicts with eslint-plugin-regexp.
-    'unicorn/better-regex': 'off'
-  },
-  overrides: [
-    // For JavaScript
+export function recommended ({ filesJs = [], filesTs = [] } = {}) {
+  const jsFiles = ['**/*.{js,mjs,cjs}', '**/*.jsx', ...filesJs]
+  const tsFiles = ['**/*.{ts,mts,cts}', '**/*.tsx', ...filesTs]
+  return defineConfig([
     {
-      files: [
-        '*.js',
-        '*.mjs',
-        '*.cjs',
-        '*.jsx'
-      ],
+      name: '@eslint-recommended/eslint-config-typescript/base',
+      files: [...jsFiles, ...tsFiles],
       extends: [
-        'plugin:jsdoc/recommended'
-      ],
-      rules: {
-        // see https://typescript-eslint.io/rules/explicit-function-return-type/#configuring-in-a-mixed-jsts-codebase
-        // see https://github.com/mightyiam/eslint-config-love/issues/1525
-        '@typescript-eslint/explicit-function-return-type': 'off'
-      }
+        js.configs.recommended,
+        comments.recommended
+      ]
     },
-    // For TypeScript
+    // Include custom TypeScript files in the preset's ESLint compatibility layer.
+    ...tsRecommended.map(config => ({ ...config, files: tsFiles })),
     {
-      files: [
-        '*.ts',
-        '*.mts',
-        '*.cts',
-        '*.tsx'
-      ],
-      plugins: [
-        'tsdoc'
-      ],
-      rules: {
-        'tsdoc/syntax': 'warn'
-      }
+      name: '@eslint-recommended/eslint-config-typescript/jsdoc',
+      files: jsFiles,
+      extends: [jsdoc.configs['flat/recommended']]
+    },
+    {
+      name: '@eslint-recommended/eslint-config-typescript/tsdoc',
+      files: tsFiles,
+      extends: [jsdoc.configs['flat/recommended-tsdoc']],
+      plugins: { tsdoc },
+      rules: { 'tsdoc/syntax': 'warn' }
+    },
+    {
+      name: '@eslint-recommended/eslint-config-typescript/jsx',
+      files: ['**/*.jsx'],
+      languageOptions: { parserOptions: { ecmaFeatures: { jsx: true } } }
+    },
+    {
+      name: '@eslint-recommended/eslint-config-typescript/commonjs',
+      files: ['**/*.cts'],
+      // typescript-eslint's base config sets sourceType to module.
+      languageOptions: { sourceType: 'commonjs' }
     }
-  ]
+  ])
 }
-
-// eslint-disable-next-line unicorn/prefer-module
-module.exports = config
