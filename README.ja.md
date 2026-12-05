@@ -191,17 +191,22 @@ export default defineConfig([
 
 Standard系の書式とルールを使うには、`npm i -D neostandard` でインストールし、`recommended()` の後に適用します。
 
-neostandard 0.14.1は構文バージョンをES2022に設定します。以下の例では、ESLintが対応する最新の構文を使えるようにし、`.cjs`・`.cts` はCommonJSとして扱うために、`languageOptions` を最後に指定しています。
-
-TypeScriptにも適用するには `ts: true` を指定し、`.mts` と `.cts` は `filesTs` で追加します。ESLintが `@typescript-eslint` の重複定義を報告する場合は、両方の設定が同じ `@typescript-eslint/eslint-plugin` を使うように依存関係を重複排除してください。
-
 ```javascript
 import { recommended } from '@eslint-recommended/eslint-config-typescript'
 import { neostandard } from 'neostandard'
 
 export default [
   ...recommended(),
-  ...neostandard({ ts: true, filesTs: ['**/*.{mts,cts}'] }),
+  ...neostandard({ ts: true })
+]
+```
+
+`.mts` と `.cts` にも neostandard を適用するには、`ts: true` に加えて `filesTs: ['**/*.{mts,cts}']` を指定します。ESLintが `@typescript-eslint` の重複定義を報告する場合は、両方の設定で同じ `@typescript-eslint/eslint-plugin` を使うように依存関係を重複排除してください。
+
+neostandard 0.14.1の既定はES2022です。新しい構文を使う場合や `.cjs`・`.cts` をCommonJSとして扱う場合は、必要な項目を設定配列の末尾に追加します。
+
+```javascript
+[
   {
     files: ['**/*.{js,mjs,cjs,jsx,ts,mts,cts,tsx}'],
     languageOptions: { ecmaVersion: 'latest' }
