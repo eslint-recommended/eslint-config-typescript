@@ -18,6 +18,7 @@ import { neostandard, plugins } from 'neostandard'
 export function recommended ({ filesJs = [], filesTs = [], jsx = true } = {}) {
   const jsFiles = ['**/*.{js,mjs,cjs}', ...(jsx ? ['**/*.jsx'] : []), ...filesJs]
   const tsFiles = ['**/*.{ts,mts,cts}', ...(jsx ? ['**/*.tsx'] : []), ...filesTs]
+  const tsPlugin = /** @type {import('eslint').ESLint.Plugin & { configs: { 'flat/recommended': import('eslint').Linter.Config[] } }} */ (plugins['typescript-eslint'].plugin)
 
   return defineConfig([
     {
@@ -40,7 +41,7 @@ export function recommended ({ filesJs = [], filesTs = [], jsx = true } = {}) {
       name: '@eslint-recommended/eslint-config-typescript/typescript-recommended',
       files: tsFiles,
       // Use the plugin preset directly to avoid inferring tsconfig roots from the call stack.
-      extends: [plugins['typescript-eslint'].plugin.configs['flat/recommended']]
+      extends: [tsPlugin.configs['flat/recommended']]
     },
     {
       name: '@eslint-recommended/eslint-config-typescript/jsdoc',
