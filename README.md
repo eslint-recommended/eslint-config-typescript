@@ -201,7 +201,7 @@ Add other shared configs to the same Flat Config array as `recommended()`. Later
 
 Run `npm i -D neostandard` to add Standard-style rules, then apply neostandard after `recommended()`.
 
-neostandard 0.14.1 sets the syntax version to ES2022. If your project uses newer syntax or CommonJS `.cjs` or `.cts` files, set the corresponding `languageOptions` in a final config entry.
+neostandard 0.14.1 sets the syntax version to ES2022. The final entries in this example enable the latest syntax supported by ESLint and treat `.cjs` and `.cts` files as CommonJS.
 
 Use `ts: true` to apply neostandard to TypeScript and `filesTs` to include `.mts` and `.cts`. If ESLint reports that `@typescript-eslint` is defined twice, deduplicate `@typescript-eslint/eslint-plugin` so both configs use the same installation.
 
@@ -211,7 +211,15 @@ import { neostandard } from 'neostandard'
 
 export default [
   ...recommended(),
-  ...neostandard({ ts: true, filesTs: ['**/*.{mts,cts}'] })
+  ...neostandard({ ts: true, filesTs: ['**/*.{mts,cts}'] }),
+  {
+    files: ['**/*.{js,mjs,cjs,jsx,ts,mts,cts,tsx}'],
+    languageOptions: { ecmaVersion: 'latest' }
+  },
+  {
+    files: ['**/*.{cjs,cts}'],
+    languageOptions: { sourceType: 'commonjs' }
+  }
 ]
 ```
 
