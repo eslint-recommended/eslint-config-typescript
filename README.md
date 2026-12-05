@@ -206,29 +206,14 @@ export default [
 ]
 ```
 
-To include `.mts` and `.cts` in neostandard's scope, add `filesTs: ['**/*.{mts,cts}']` alongside `ts: true`. If ESLint reports that `@typescript-eslint` is defined twice, deduplicate [`@typescript-eslint/eslint-plugin`](https://typescript-eslint.io/packages/eslint-plugin/) so both configs use the same installation.
+To include `.mts` and `.cts`, add `filesTs: ['**/*.{mts,cts}']` to the neostandard options.
 
-##### Use newer syntax
+Append these settings as needed.
 
-neostandard 0.14.1 sets the syntax version to ES2022. To use newer syntax, append this entry to the config array.
+- For syntax newer than ES2022, set `languageOptions.ecmaVersion` to `'latest'` for the relevant files.
+- For CommonJS, set `languageOptions.sourceType` to `'commonjs'` for `.cjs` and `.cts` files.
 
-```javascript
-{
-  files: ['**/*.{js,mjs,cjs,jsx,ts,mts,cts,tsx}'],
-  languageOptions: { ecmaVersion: 'latest' }
-}
-```
-
-##### Lint CommonJS files
-
-neostandard treats files in its scope as ES modules. To parse `.cjs` and `.cts` files as CommonJS, append this entry to the config array.
-
-```javascript
-{
-  files: ['**/*.{cjs,cts}'],
-  languageOptions: { sourceType: 'commonjs' }
-}
-```
+If ESLint reports duplicate `@typescript-eslint` registration, deduplicate [`@typescript-eslint/eslint-plugin`](https://typescript-eslint.io/packages/eslint-plugin/).
 
 ## 📂 Examples
 

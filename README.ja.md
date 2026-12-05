@@ -206,29 +206,14 @@ export default [
 ]
 ```
 
-`.mts` と `.cts` にも neostandard を適用するには、`ts: true` に加えて `filesTs: ['**/*.{mts,cts}']` を指定します。ESLintが `@typescript-eslint` の重複定義を報告する場合は、両方の設定で同じ [`@typescript-eslint/eslint-plugin`](https://typescript-eslint.io/packages/eslint-plugin/) を使うように依存関係を重複排除してください。
+`.mts`・`.cts` にも適用するには、`neostandard()` のオプションに `filesTs: ['**/*.{mts,cts}']` を追加します。
 
-##### 新しい構文を使う
+必要に応じて、次の設定を配列の末尾に追加します。
 
-neostandard 0.14.1は構文バージョンをES2022に設定します。より新しい構文を使う場合は、次の設定を配列の末尾に追加します。
+- ES2022より新しい構文を使う場合は、対象ファイルの `languageOptions.ecmaVersion` を `'latest'` に設定します。
+- `.cjs`・`.cts` をCommonJSとして扱うには、そのファイルの `languageOptions.sourceType` を `'commonjs'` に設定します。
 
-```javascript
-{
-  files: ['**/*.{js,mjs,cjs,jsx,ts,mts,cts,tsx}'],
-  languageOptions: { ecmaVersion: 'latest' }
-}
-```
-
-##### CommonJSファイルを扱う
-
-neostandardは対象ファイルをESモジュールとして扱います。`.cjs`・`.cts` をCommonJSとして解析するには、次の設定を配列の末尾に追加します。
-
-```javascript
-{
-  files: ['**/*.{cjs,cts}'],
-  languageOptions: { sourceType: 'commonjs' }
-}
-```
+`@typescript-eslint` の重複定義エラーが出る場合は、[`@typescript-eslint/eslint-plugin`](https://typescript-eslint.io/packages/eslint-plugin/) のインストールを1つに揃えてください。
 
 ## 📂 サンプル
 
