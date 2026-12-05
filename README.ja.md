@@ -95,8 +95,6 @@ CommonJSで設定を書く場合は、上の [`eslint.config.cjs` の例](#commo
 npx eslint .
 ```
 
-Yarn Plug'n'Playを使う場合は、`yarn eslint . --ignore-pattern '.pnp.*'` で生成されたローダーファイルを除外します。
-
 既定でJavaScript（`.js`、`.mjs`、`.cjs`、`.jsx`）とTypeScript（`.ts`、`.mts`、`.cts`、`.tsx`）がlintの対象になります。
 
 `console` や `process` など実行環境固有のグローバル変数を使う場合は、ESLintの [`languageOptions.globals`](https://eslint.org/docs/latest/use/configure/language-options#predefined-global-variables) で指定してください。
@@ -201,8 +199,6 @@ export default [
 
 - ES2022より新しい構文を使う場合は、対象ファイルの `languageOptions.ecmaVersion` を `'latest'` に設定します。
 - `.cjs`・`.cts` をCommonJSとして扱うには、そのファイルの `languageOptions.sourceType` を `'commonjs'` に設定します。
-
-`@typescript-eslint` の重複定義エラーが出る場合は、[`@typescript-eslint/eslint-plugin`](https://typescript-eslint.io/packages/eslint-plugin/) のインストールを1つに揃えてください。
 
 ## 📂 サンプル
 

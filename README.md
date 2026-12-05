@@ -95,8 +95,6 @@ Run ESLint from your project root.
 npx eslint .
 ```
 
-With Yarn Plug'n'Play, run `yarn eslint . --ignore-pattern '.pnp.*'` to skip Yarn's generated loader files.
-
 By default, the preset lints JavaScript (`.js`, `.mjs`, `.cjs`, `.jsx`) and TypeScript (`.ts`, `.mts`, `.cts`, `.tsx`).
 
 Set ESLint's [`languageOptions.globals`](https://eslint.org/docs/latest/use/configure/language-options#predefined-global-variables) if your code uses runtime globals such as `console` or `process`.
@@ -201,8 +199,6 @@ Append these settings as needed.
 
 - For syntax newer than ES2022, set `languageOptions.ecmaVersion` to `'latest'` for the relevant files.
 - For CommonJS, set `languageOptions.sourceType` to `'commonjs'` for `.cjs` and `.cts` files.
-
-If ESLint reports duplicate `@typescript-eslint` registration, deduplicate [`@typescript-eslint/eslint-plugin`](https://typescript-eslint.io/packages/eslint-plugin/).
 
 ## 📂 Examples
 
