@@ -77,8 +77,6 @@ On Node.js, install [`jiti`](https://github.com/unjs/jiti) 2.2.0 or later to use
 npm i -D jiti
 ```
 
-#### ES modules
-
 Use `eslint.config.mts` or `eslint.config.ts` in a package with `"type": "module"`.
 
 ```typescript
@@ -87,16 +85,7 @@ import { recommended } from '@eslint-recommended/eslint-config-typescript'
 export default recommended()
 ```
 
-#### CommonJS
-
-Use `eslint.config.cts` or `eslint.config.ts` in a package that uses CommonJS.
-
-```typescript
-const { createRequire } = require('node:module')
-const { recommended } = createRequire(__filename)('@eslint-recommended/eslint-config-typescript')
-
-module.exports = recommended()
-```
+For CommonJS, use the [`eslint.config.cjs` example](#commonjs) above.
 
 ## 📖 Usage
 

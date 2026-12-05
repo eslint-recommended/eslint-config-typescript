@@ -77,8 +77,6 @@ Node.jsでESLint標準のTypeScript設定ローダーを使うには、[`jiti`](
 npm i -D jiti
 ```
 
-#### ES modules
-
 `eslint.config.mts` を使用します。`package.json` に `"type": "module"` がある場合は、`eslint.config.ts` も使えます。
 
 ```typescript
@@ -87,16 +85,7 @@ import { recommended } from '@eslint-recommended/eslint-config-typescript'
 export default recommended()
 ```
 
-#### CommonJS
-
-`eslint.config.cts` を使用します。CommonJSを使うパッケージでは、`eslint.config.ts` も使えます。
-
-```typescript
-const { createRequire } = require('node:module')
-const { recommended } = createRequire(__filename)('@eslint-recommended/eslint-config-typescript')
-
-module.exports = recommended()
-```
+CommonJSで設定を書く場合は、上の [`eslint.config.cjs` の例](#commonjs)を使ってください。
 
 ## 📖 使い方
 
