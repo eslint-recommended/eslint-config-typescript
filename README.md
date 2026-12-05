@@ -13,10 +13,9 @@ Recommended ESLint Flat Config for TypeScript
 - Use this preset for TypeScript projects, including projects that also contain JavaScript. A single `recommended()` call configures both languages.
 - Uses ESLint's [recommended rules](https://eslint.org/docs/latest/use/configure/configuration-files#use-predefined-configurations) to catch common JavaScript errors.
 - Uses [typescript-eslint's recommended rules](https://typescript-eslint.io/users/configs/#recommended) for TypeScript without requiring a TypeScript project configuration.
-- Leaves formatting choices such as semicolons and quotes to each project.
-- Applies each plugin's recommended settings for code quality and documentation comments.
-- Includes only general-purpose plugins in the shared preset.
 - Supports the latest JavaScript syntax available in ESLint.
+- Includes only general-purpose plugins in the shared preset.
+- Applies each plugin's recommended settings for code quality and documentation comments.
 
 ## ✅ Requirements
 

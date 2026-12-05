@@ -13,10 +13,9 @@ TypeScript向けの推奨 ESLint Flat Config
 - TypeScriptを使うプロジェクト向けのプリセットです。JavaScriptとTypeScriptが混在する場合も、`recommended()` を一度呼び出すだけで両方に設定が適用されます。
 - ESLint公式の[推奨ルール](https://eslint.org/docs/latest/use/configure/configuration-files#use-predefined-configurations)でJavaScriptのよくあるミスを検出します。
 - [typescript-eslintの推奨ルール](https://typescript-eslint.io/users/configs/#recommended)をTypeScriptに適用します。TypeScriptのプロジェクト設定は不要です。
-- セミコロンやクォートなどの書式は、プロジェクトの設定に委ねます。
-- 各プラグインの推奨設定を使って、コード品質とドキュメントコメントを検査します。
-- 共有プリセットには、ライブラリやフレームワークを問わず使える汎用プラグインだけを含めます。
 - ESLintが対応する最新のJavaScript構文を使えます。
+- 共有プリセットには、ライブラリやフレームワークを問わず使える汎用プラグインだけを含めます。
+- 各プラグインの推奨設定を使って、コード品質とドキュメントコメントを検査します。
 
 ## ✅ 動作要件
 
