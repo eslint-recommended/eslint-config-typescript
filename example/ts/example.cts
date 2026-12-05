@@ -2,10 +2,8 @@
 
 /**
  * @param username - user name
+ * @returns The greeting.
  */
-const sayHello = (username: string): void => {
-  console.log(`Hello, ${username}`)
-}
+const sayHello = (username: string): string => `Hello, ${username}`
 
-const myName = 'Alice'
-sayHello(myName)
+module.exports = sayHello

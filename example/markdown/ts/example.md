@@ -2,5 +2,5 @@
 
 ```ts
 const name: string = 'Alice'
-console.log(`Hello, ${name}!`)
+export const greeting = `Hello, ${name}!`
 ```
