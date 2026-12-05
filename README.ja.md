@@ -190,9 +190,7 @@ export default defineConfig([
 ])
 ```
 
-### 他の設定と併用する
-
-#### neostandard
+### neostandardと併用する
 
 Standard系の書式とルールを使うには、`npm i -D neostandard` でインストールし、この共有設定より先に適用します。この順序で、共有設定のJavaScript構文バージョンとCommonJSの設定を維持できます。
 
@@ -208,45 +206,6 @@ export default [
 ]
 ```
 
-#### Unicorn
-
-`npm i -D eslint-plugin-unicorn` でインストールし、対象ファイルに推奨設定を追加します。JSDocの整形と競合するアスタリスクのルールを無効にします。
-
-```javascript
-import { recommended } from '@eslint-recommended/eslint-config-typescript'
-import { defineConfig } from 'eslint/config'
-import unicorn from 'eslint-plugin-unicorn'
-
-export default defineConfig([
-  ...recommended(),
-  {
-    files: ['**/*.{js,mjs,cjs,jsx,ts,mts,cts,tsx}'],
-    extends: [unicorn.configs.recommended],
-    rules: {
-      'unicorn/no-asterisk-prefix-in-documentation-comments': 'off'
-    }
-  }
-])
-```
-
-#### SonarJS
-
-`npm i -D eslint-plugin-sonarjs` でインストールし、バグの可能性やコードの複雑さを検査したいファイルにSonarJSの推奨設定を追加します。
-
-```javascript
-import { recommended } from '@eslint-recommended/eslint-config-typescript'
-import { defineConfig } from 'eslint/config'
-import sonarjs from 'eslint-plugin-sonarjs'
-
-export default defineConfig([
-  ...recommended(),
-  {
-    files: ['**/*.{js,mjs,cjs,jsx,ts,mts,cts,tsx}'],
-    extends: [sonarjs.configs.recommended]
-  }
-])
-```
-
 ## 📂 サンプル
 
 - [JavaScript](example/js/)
@@ -258,6 +217,7 @@ export default defineConfig([
 - [Markdown内のTypeScriptコードブロック](example/markdown/ts/)
 - [Vue（JavaScript）](example/vue/js/)
 - [Vue（TypeScript）](example/vue/ts/)
+- [neostandard](example/neostandard/)
 
 開発依存をインストールし、リポジトリのルートでサンプルを実行します。
 
@@ -272,6 +232,7 @@ npx eslint example/markdown/js
 npx eslint example/markdown/ts
 npx eslint example/vue/js
 npx eslint example/vue/ts
+npx eslint example/neostandard
 ```
 
 ## 🧩 使用している設定とプラグイン
