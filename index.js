@@ -13,10 +13,10 @@ const tsRecommended = /** @type {import('eslint').Linter.Config[]} */ (
 )
 
 /**
- * @param {import('./index.d.ts').Options} [options] - Options for file matching.
+ * @param {import('./index.d.ts').Options} [options] - File patterns and TypeScript ESLint configs.
  * @returns {import('eslint').Linter.Config[]} A flat config array.
  */
-export function recommended ({ filesJs = [], filesTs = [] } = {}) {
+export function recommended ({ filesJs = [], filesTs = [], typescriptConfigs = tsRecommended } = {}) {
   const jsFiles = ['**/*.{js,mjs,cjs}', '**/*.jsx', ...filesJs]
   const tsFiles = ['**/*.{ts,mts,cts}', '**/*.tsx', ...filesTs]
   return defineConfig([
@@ -29,7 +29,7 @@ export function recommended ({ filesJs = [], filesTs = [] } = {}) {
       ]
     },
     // Include custom TypeScript files in the preset's ESLint compatibility layer.
-    ...tsRecommended.map(config => ({ ...config, files: tsFiles })),
+    ...typescriptConfigs.map(config => ({ ...config, files: tsFiles })),
     {
       name: '@eslint-recommended/eslint-config-typescript/jsdoc',
       files: jsFiles,

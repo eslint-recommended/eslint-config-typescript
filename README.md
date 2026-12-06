@@ -117,7 +117,7 @@ npm run lint
 
 ## ⚙️ Options and customization
 
-By default, `recommended()` lints JavaScript files (`.js`, `.mjs`, `.cjs`, `.jsx`) and TypeScript files (`.ts`, `.mts`, `.cts`, `.tsx`). Use the options below to add file patterns.
+By default, `recommended()` lints JavaScript files (`.js`, `.mjs`, `.cjs`, `.jsx`) and TypeScript files (`.ts`, `.mts`, `.cts`, `.tsx`). The options below let you add file patterns or share TypeScript ESLint configs with another preset.
 
 ### `filesJs`
 
@@ -138,6 +138,12 @@ Adds glob patterns for files that should receive TypeScript and TSDoc rules.
 | `string[]` | `[]` |
 
 See the [Vue with TypeScript configuration example](example/vue/ts/eslint.config.js) for how to lint TypeScript inside `.vue` files.
+
+### `typescriptConfigs`
+
+Uses the supplied TypeScript ESLint flat configs for the standard TypeScript file extensions and any `filesTs` patterns. By default, `recommended()` uses the bundled TypeScript ESLint recommended configs.
+
+Pass the configs from the other preset's TypeScript ESLint instance to share its parser and plugin. See the [neostandard example](#neostandard).
 
 ### Override rules and ignore files
 
@@ -181,14 +187,14 @@ Add other shared configs to the same Flat Config array as `recommended()`. Later
 
 #### neostandard
 
-To use [neostandard](https://github.com/neostandard/neostandard), run `npm i -D neostandard` and apply it after `recommended()`.
+To use [neostandard](https://github.com/neostandard/neostandard), run `npm i -D neostandard` and pass its TypeScript ESLint recommended configs to `recommended()`. Both presets then use the same TypeScript parser and plugin instance.
 
 ```javascript
 import { recommended } from '@eslint-recommended/eslint-config-typescript'
-import { neostandard } from 'neostandard'
+import { neostandard, plugins } from 'neostandard'
 
 export default [
-  ...recommended(),
+  ...recommended({ typescriptConfigs: plugins['typescript-eslint'].configs.recommended }),
   ...neostandard({ ts: true })
 ]
 ```

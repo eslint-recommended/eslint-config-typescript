@@ -1,7 +1,7 @@
-import { neostandard } from 'neostandard'
+import { neostandard, plugins } from 'neostandard'
 import { recommended } from '../../index.js'
 
 export default [
-  ...recommended(),
+  ...recommended({ typescriptConfigs: plugins['typescript-eslint'].configs.recommended }),
   ...neostandard({ ts: true })
 ]
