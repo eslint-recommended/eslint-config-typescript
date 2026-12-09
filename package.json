@@ -27,7 +27,7 @@
   },
   "peerDependencies": {
     "eslint": "^10.4.0",
-    "typescript": ">=4.8.4 <6.1.0"
+    "typescript": ">=4.8.4 <7.1.0"
   },
   "devDependencies": {
     "@eslint/markdown": "9.0.0",
@@ -39,7 +39,7 @@
     "lockfile-lint": "5.1.1",
     "neostandard": "0.14.1",
     "secretlint": "14.1.0",
-    "typescript": "5.5.2",
+    "typescript": "7.0.2",
     "vue-eslint-parser": "10.4.2"
   },
   "repository": {
