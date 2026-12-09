@@ -19,7 +19,7 @@ TypeScript向けの推奨 ESLint Flat Config
 
 ## ✅ 動作要件
 
-- [Node.js](https://nodejs.org/en) `^22.22.2 || >=24.15.0`
+- [Node.js](https://nodejs.org/en) `^22.20.0 || >=24.15.0`
 - [ESLint](https://eslint.org/) `^10.4.0`
 - [TypeScript](https://www.typescriptlang.org/) `>=4.8.4 <6.1.0`
 

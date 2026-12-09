@@ -15,14 +15,14 @@
   "main": "index.js",
   "types": "index.d.ts",
   "engines": {
-    "node": "^22.22.2 || >=24.15.0"
+    "node": "^22.20.0 || >=24.15.0"
   },
   "dependencies": {
     "@eslint-community/eslint-plugin-eslint-comments": "^4.8.1",
     "@eslint/js": "10.0.1",
     "@typescript-eslint/eslint-plugin": "8.74.0",
     "@typescript-eslint/parser": "8.74.0",
-    "eslint-plugin-jsdoc": "^65.0.0",
+    "eslint-plugin-jsdoc": "~63.3.3",
     "eslint-plugin-tsdoc": "^0.5.4"
   },
   "peerDependencies": {
