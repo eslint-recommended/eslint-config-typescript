@@ -1,10 +1,8 @@
 {
-  "extends": "@tsconfig/bases/strictest",
+  "extends": ["@tsconfig/bases/node22", "@tsconfig/bases/strictest"],
   "compilerOptions": {
-    "lib": ["es2023"],
-    "module": "node16",
-    "target": "es2022",
-    "types": ["node"]
+    "noEmit": true,
+    "skipLibCheck": false
   },
-  "exclude": ["example"]
+  "files": ["index.d.ts"]
 }
