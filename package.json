@@ -22,8 +22,8 @@
   "dependencies": {
     "@eslint-community/eslint-plugin-eslint-comments": "^4.8.1",
     "@eslint/js": "10.0.1",
-    "@typescript-eslint/eslint-plugin": "8.74.0",
-    "@typescript-eslint/parser": "8.74.0",
+    "@typescript-eslint/eslint-plugin": "8.76.0",
+    "@typescript-eslint/parser": "8.76.0",
     "eslint-plugin-jsdoc": "~63.3.3",
     "eslint-plugin-tsdoc": "^0.5.4"
   },
