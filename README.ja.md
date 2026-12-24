@@ -117,7 +117,7 @@ npm run lint
 
 ## ⚙️ オプションとカスタマイズ
 
-`recommended()` は既定で JavaScriptの `.js`・`.mjs`・`.cjs`・`.jsx` と、TypeScriptの `.ts`・`.mts`・`.cts`・`.tsx` をlintの対象にします。以下のオプションで対象ファイルのパターンを追加できます。
+`recommended()` は既定で JavaScriptの `.js`・`.mjs`・`.cjs`・`.jsx` と、TypeScriptの `.ts`・`.mts`・`.cts`・`.tsx` をlintの対象にします。以下のオプションで対象ファイルを追加したり、他のプリセットと TypeScript ESLint の設定を共有したりできます。
 
 ### `filesJs`
 
@@ -138,6 +138,12 @@ TypeScriptとTSDocのルールを適用するファイルのグロブパター�
 | `string[]` | `[]` |
 
 `.vue` ファイル内のTypeScriptをlintする方法は、[VueのTypeScript設定例](example/vue/ts/eslint.config.js)を参照してください。
+
+### `typescriptConfigs`
+
+指定した TypeScript ESLint の Flat Config を、標準の TypeScript 拡張子と `filesTs` で追加したファイルに適用します。既定では同梱の TypeScript ESLint 推奨設定を使います。
+
+他のプリセットが使う TypeScript ESLint インスタンスから設定を渡すと、パーサーとプラグインを共有できます。[neostandard の併用例](#neostandard)を参照してください。
 
 ### ルールの上書きとファイルの除外
 
@@ -181,14 +187,14 @@ export default defineConfig([
 
 #### neostandard
 
-[neostandard](https://github.com/neostandard/neostandard)を使うには、`npm i -D neostandard` でインストールし、`recommended()` の後に適用します。
+[neostandard](https://github.com/neostandard/neostandard)を使うには、`npm i -D neostandard` でインストールし、neostandard が使う TypeScript ESLint の推奨設定を `recommended()` に渡します。両方のプリセットが同じ TypeScript パーサーとプラグインを共有します。
 
 ```javascript
 import { recommended } from '@eslint-recommended/eslint-config-typescript'
-import { neostandard } from 'neostandard'
+import { neostandard, plugins } from 'neostandard'
 
 export default [
-  ...recommended(),
+  ...recommended({ typescriptConfigs: plugins['typescript-eslint'].configs.recommended }),
   ...neostandard({ ts: true })
 ]
 ```
