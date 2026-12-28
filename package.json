@@ -15,7 +15,19 @@
   ],
   "main": "index.js",
   "types": "index.d.ts",
-  "packageManager": "npm@11.21.3",
+  "packageManager": "npm@12.2.3",
+  "devEngines": {
+    "runtime": {
+      "name": "node",
+      "version": "^22.22.2 || ^24.15.0 || 26.x",
+      "onFail": "error"
+    },
+    "packageManager": {
+      "name": "npm",
+      "version": ">=12.2.3 <13",
+      "onFail": "error"
+    }
+  },
   "engines": {
     "node": "^22.20.0 || >=24.15.0"
   },
@@ -34,14 +46,14 @@
   "devDependencies": {
     "@eslint/markdown": "9.0.0",
     "@tsconfig/bases": "1.0.31",
-    "@types/node": "22.20.7",
+    "@types/node": "26.6.12",
     "eslint": "10.16.0",
     "eslint-plugin-html": "8.2.1",
     "eslint-plugin-vue": "10.13.0",
     "lockfile-lint": "5.1.1",
     "neostandard": "0.14.1",
     "secretlint": "14.1.0",
-    "typescript": "5.9.3",
+    "typescript": "6.0.3",
     "vue-eslint-parser": "10.5.1"
   },
   "repository": {
