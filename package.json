@@ -52,7 +52,7 @@
     "eslint-plugin-vue": "10.14.0",
     "lockfile-lint": "5.1.1",
     "neostandard": "0.14.1",
-    "secretlint": "15.3.0",
+    "secretlint": "15.4.0",
     "typescript": "6.0.3",
     "vue-eslint-parser": "10.5.1"
   },
